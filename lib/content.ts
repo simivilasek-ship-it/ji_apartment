@@ -572,9 +572,10 @@ const cs = {
     eyebrow: "Střední 801, Modřice · Ivana Skalníková",
     title: "Apartmán v Modřicích u Brna pro až 7 lidí",
     subtitle:
-      "Celé patro rodinného domu s parkováním zdarma u domu, od 1 800 Kč za noc.",
+      "Celé patro rodinného domu s parkováním zdarma, od 1 800 Kč za noc.",
     ctaDates: "Poptat termín",
     ctaCall: "Zavolat",
+    ctaPhotos: "Prohlédnout fotky",
     bullets: [
       "3 ložnice, 2 koupelny, kuchyňka",
       "Bez poplatků Bookingu",
@@ -778,9 +779,10 @@ const en: Dictionary = {
     eyebrow: "Střední 801, Modřice · Ivana Skalníková",
     title: "Apartment in Modřice near Brno for up to 7 guests",
     subtitle:
-      "Entire upstairs floor of a family house with free parking by the house, from 1,800 CZK per night.",
+      "Entire upstairs floor of a family house with free parking, from 1,800 CZK per night.",
     ctaDates: "Request dates",
     ctaCall: "Call",
+    ctaPhotos: "View photos",
     bullets: [
       "3 bedrooms, 2 bathrooms, kitchenette",
       "No Booking.com fees",
@@ -982,9 +984,10 @@ const de: Dictionary = {
     eyebrow: "Střední 801, Modřice · Ivana Skalníková",
     title: "Ferienwohnung in Modřice bei Brünn für bis zu 7 Gäste",
     subtitle:
-      "Ganzes Obergeschoss im Einfamilienhaus mit kostenlosem Parkplatz am Haus, ab 1.800 CZK pro Nacht.",
+      "Ganzes Obergeschoss im Einfamilienhaus mit kostenlosem Parkplatz, ab 1.800 CZK pro Nacht.",
     ctaDates: "Termin anfragen",
     ctaCall: "Anrufen",
+    ctaPhotos: "Fotos ansehen",
     bullets: [
       "3 Schlafzimmer, 2 Bäder, Kochnische",
       "Ohne Booking-Gebühren",
