@@ -9,7 +9,7 @@ const heroTextShadow = "0 1px 12px rgba(0,0,0,.35)";
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   const desktopPhoto = getPhotoByFile("10-loznice-manzelska.jpg", locale);
-  const mobilePhoto = getPhotoByFile("07-obyvak.jpg", locale);
+  const mobilePhoto = desktopPhoto;
 
   return (
     <section
@@ -27,7 +27,7 @@ export function Hero({ locale }: { locale: Locale }) {
           preload
           fetchPriority="high"
           sizes="100vw"
-          className="absolute inset-0 size-full object-cover object-center"
+          className="absolute inset-0 size-full object-cover object-[center_70%]"
         />
         <div
           className="pointer-events-none absolute inset-0 z-[1]"
