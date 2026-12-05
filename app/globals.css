@@ -136,11 +136,19 @@
 .hero-photo {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 70%;
+}
+
+.hero-photo-mobile {
+  display: block;
+  object-position: center center;
+}
+
+.hero-photo-desktop {
+  display: none;
+  object-position: center 28%;
 }
 
 .hero-shell {
@@ -291,8 +299,12 @@
     mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 18%, #000 40%);
   }
 
-  .hero-photo {
-    object-position: center 28%;
+  .hero-photo-mobile {
+    display: none;
+  }
+
+  .hero-photo-desktop {
+    display: block;
   }
 
   .hero-shell {

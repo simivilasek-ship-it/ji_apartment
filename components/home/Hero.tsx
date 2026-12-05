@@ -6,7 +6,11 @@ import { sectionHref, type Locale } from "@/lib/site";
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const photo = getPhotoByFile("10-loznice-manzelska.jpg", locale);
+  const photoDesktop = getPhotoByFile("10-loznice-manzelska.jpg", locale);
+  const photoMobile = {
+    ...getPhotoByFile("10-loznice-manzelska-mobile.jpg", locale),
+    alt: photoDesktop.alt,
+  };
 
   const facts = [...t.hero.bullets, t.hero.ratingBar];
 
@@ -14,14 +18,22 @@ export function Hero({ locale }: { locale: Locale }) {
     <section id="uvod" className="hero" aria-labelledby="hero-heading">
       <div className="hero-media">
         <Image
-          src={withBase(photo.src)}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
+          src={withBase(photoMobile.src)}
+          alt={photoMobile.alt}
+          width={photoMobile.width}
+          height={photoMobile.height}
           preload
           fetchPriority="high"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="hero-photo"
+          sizes="100vw"
+          className="hero-photo hero-photo-mobile"
+        />
+        <Image
+          src={withBase(photoDesktop.src)}
+          alt={photoDesktop.alt}
+          width={photoDesktop.width}
+          height={photoDesktop.height}
+          sizes="50vw"
+          className="hero-photo hero-photo-desktop"
         />
       </div>
 

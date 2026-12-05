@@ -10,6 +10,8 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/photos/08-loznice-2-luzka-b.jpg": { width: 1500, height: 2000 },
   "/photos/09-loznice-2-luzka-b-skrin.jpg": { width: 1500, height: 2000 },
   "/photos/10-loznice-manzelska.jpg": { width: 1500, height: 2000 },
+  "/photos/10-loznice-manzelska-mobile.jpg": { width: 681, height: 1024 },
+
   "/photos/11-koupelna-1.jpg": { width: 1500, height: 2000 },
   "/photos/12-koupelna-2.jpg": { width: 1500, height: 2000 },
   "/photos/13-koupelna-rucniky.jpg": { width: 1500, height: 2000 },
