@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { getDict, getPhotoByFile } from "@/lib/content";
+import { ctaPrimary, getDict, getPhotoByFile } from "@/lib/content";
 import { withBase } from "@/lib/paths";
-import type { Locale } from "@/lib/site";
+import { sectionHref, type Locale } from "@/lib/site";
 
 export function About({ locale }: { locale: Locale }) {
   const t = getDict(locale);
@@ -11,32 +12,42 @@ export function About({ locale }: { locale: Locale }) {
   return (
     <section id="proc-naprimo" className="border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]">
       <div className="mx-auto max-w-[1200px] px-6">
-        <Reveal className="grid grid-cols-1 items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-12 lg:gap-16">
-          <div className="mx-auto w-full max-w-[380px] md:max-w-[420px]">
+        <Reveal className="grid grid-cols-1 items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-16">
+          <div className="mx-auto w-full max-w-[420px] md:mx-0">
             <Image
               src={withBase(photo.src)}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
               loading="lazy"
-              sizes="(min-width: 768px) 420px, 380px"
-              className="aspect-[3/4] h-auto w-full rounded-[14px] border border-line object-cover shadow-[0_8px_32px_rgba(37,35,33,0.10)]"
+              sizes="(min-width: 768px) 420px, 100vw"
+              className="aspect-[4/5] h-auto w-full rounded-[14px] border border-line object-cover shadow-[0_8px_32px_rgba(37,35,33,0.10)]"
             />
           </div>
 
           <div>
-            <h2 className="mb-6 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
+            <h2 className="mb-5 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.direct.title}
             </h2>
-            <p className="mb-3 text-[15px] leading-[1.8] text-pretty text-mid">{t.direct.p1}</p>
-            <p className="mb-7 text-[15px] leading-[1.8] text-pretty text-mid">{t.direct.p2}</p>
-            <div className="flex flex-col gap-4">
+            <p className="mb-8 max-w-[52ch] text-[15px] leading-[1.8] text-wrap-balance text-mid">
+              {t.direct.p1}
+            </p>
+
+            <ul className="mb-8 list-none p-0">
               {t.direct.points.map((point) => (
-                <p key={point.title} className="text-[15px] leading-[1.7] text-pretty text-mid">
-                  <strong className="font-semibold text-dark">{point.title}.</strong> {point.text}
-                </p>
+                <li
+                  key={point.title}
+                  className="border-b border-line py-5 first:pt-0 last:border-b-0 last:pb-0"
+                >
+                  <p className="m-0 text-[15px] font-semibold text-dark">{point.title}</p>
+                  <p className="mt-1.5 m-0 text-[15px] leading-[1.6] text-mid">{point.text}</p>
+                </li>
               ))}
-            </div>
+            </ul>
+
+            <Link href={sectionHref(locale, "kontakt")} className={ctaPrimary}>
+              {t.direct.cta}
+            </Link>
           </div>
         </Reveal>
       </div>

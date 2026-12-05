@@ -10,7 +10,7 @@ export function Process({ locale }: { locale: Locale }) {
   return (
     <section
       id="jak-to-funguje"
-      className="border-t border-line bg-card pt-16 pb-12 md:pt-20 md:pb-14 lg:pt-[100px] lg:pb-16"
+      className="border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader

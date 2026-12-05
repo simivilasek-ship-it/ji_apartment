@@ -62,11 +62,10 @@ export function whatsappHref(locale: Locale): string {
  *  Sdileny styl tlacitek
  * ------------------------------------------------------------------------- */
 export const ctaPrimary =
-  "inline-block rounded-lg bg-accent px-8 py-3.5 text-[15px] font-semibold tracking-[0.2px] text-white no-underline transition duration-200 hover:bg-accent-lt max-sm:block max-sm:w-full max-sm:text-center";
+  "box-border inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border-2 border-transparent bg-accent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-white no-underline transition duration-200 hover:bg-accent-lt max-md:w-full";
 
 export const ctaAccentOutline =
-  "inline-block rounded-lg border-2 border-accent bg-transparent px-8 py-3.5 text-[15px] font-semibold tracking-[0.2px] text-accent no-underline transition duration-200 hover:bg-accent hover:text-white max-sm:block max-sm:w-full max-sm:text-center";
-
+  "box-border inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border-2 border-accent bg-transparent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-accent no-underline transition duration-200 hover:bg-accent hover:text-white max-md:w-full";
 /* ---------------------------------------------------------------------------
  *  Fotografie (vsech 21 fotek z public/photos, prvni 9 v mrizce galerie)
  * ------------------------------------------------------------------------- */
@@ -623,8 +622,8 @@ const cs = {
   },
   direct: {
     title: "Proč rezervovat napřímo",
-    p1: "Bydlíme v přízemí, apartmán je v patře nad námi. Napřímo neplatíte poplatky Bookingu a vše domluvíte přímo se mnou.",
-    p2: "Domluvíme se česky i německy.",
+    p1: "Bydlíme v přízemí, apartmán je v patře nad námi. Vše domluvíte přímo se mnou.",
+    p2: "",
     points: [
       {
         title: "Bez poplatků Bookingu",
@@ -638,16 +637,23 @@ const cs = {
         title: "Rychlá odpověď",
         text: "Ozveme se obvykle do pár hodin.",
       },
+      {
+        title: "Česky i německy",
+        text: "Domluvíme se v obou jazycích.",
+      },
     ],
+    cta: "Poptat termín",
   },
   reviews: {
     eyebrow: "Booking.com",
     title: "Co píšou hosté",
-    subtitle: "Hodnocení hostů z Booking.com.",
+    subtitle: "",
     ratingSummary: "9,5 z 10 na Booking.com",
+    scoreValue: "9,5",
+    scoreCaption: "15 recenzí na Booking.com",
     countLabel: "15 recenzí",
     translatedBadge: "přeloženo",
-    ctaAll: "Všechny recenze na Booking.com",
+    ctaAll: "Všechny recenze",
     ctaBook: "Poptat termín",
   },
   faq: {
@@ -676,7 +682,7 @@ const cs = {
     name: "Jméno *",
     namePlaceholder: "Jan Novák",
     contactField: "Telefon nebo e-mail *",
-    contactPlaceholder: "+420 777 123 456 nebo jan@email.cz",
+    contactPlaceholder: "Telefon nebo e-mail",
     arrival: "Příjezd *",
     departure: "Odjezd *",
     guests: "Počet osob *",
@@ -830,8 +836,8 @@ const en: Dictionary = {
   },
   direct: {
     title: "Why book direct",
-    p1: "We live downstairs, the apartment is upstairs. Booking direct means no Booking.com fees and you talk straight to me.",
-    p2: "We speak Czech and German.",
+    p1: "We live downstairs, the apartment is upstairs. You arrange everything directly with me.",
+    p2: "",
     points: [
       {
         title: "No Booking.com fees",
@@ -845,16 +851,23 @@ const en: Dictionary = {
         title: "Fast reply",
         text: "We usually reply within a few hours.",
       },
+      {
+        title: "Czech and German",
+        text: "We can talk in both languages.",
+      },
     ],
+    cta: "Request dates",
   },
   reviews: {
     eyebrow: "Booking.com",
     title: "What guests write",
-    subtitle: "Guest ratings from Booking.com.",
+    subtitle: "",
     ratingSummary: "9.5 out of 10 on Booking.com",
+    scoreValue: "9.5",
+    scoreCaption: "15 reviews on Booking.com",
     countLabel: "15 reviews",
     translatedBadge: "translated",
-    ctaAll: "All reviews on Booking.com",
+    ctaAll: "All reviews",
     ctaBook: "Request dates",
   },
   faq: {
@@ -882,8 +895,8 @@ const en: Dictionary = {
     formRequiredHint: "Fields marked * are required.",
     name: "Name *",
     namePlaceholder: "John Smith",
-    contactField: "Phone or e-mail *",
-    contactPlaceholder: "+420 777 123 456 or john@email.com",
+    contactField: "Phone or email *",
+    contactPlaceholder: "Phone or email",
     arrival: "Arrival *",
     departure: "Departure *",
     guests: "Guests *",
@@ -1035,8 +1048,8 @@ const de: Dictionary = {
   },
   direct: {
     title: "Warum direkt buchen",
-    p1: "Wir wohnen im Erdgeschoss, die Wohnung liegt oben. Direkt zahlen Sie keine Booking-Gebühren und klären alles direkt mit mir.",
-    p2: "Wir sprechen Tschechisch und Deutsch.",
+    p1: "Wir wohnen im Erdgeschoss, die Wohnung liegt oben. Alles klären Sie direkt mit mir.",
+    p2: "",
     points: [
       {
         title: "Ohne Booking-Gebühren",
@@ -1050,16 +1063,23 @@ const de: Dictionary = {
         title: "Schnelle Antwort",
         text: "Wir melden uns meist innerhalb weniger Stunden.",
       },
+      {
+        title: "Tschechisch und Deutsch",
+        text: "Wir sprechen uns in beiden Sprachen.",
+      },
     ],
+    cta: "Termin anfragen",
   },
   reviews: {
     eyebrow: "Booking.com",
     title: "Was Gäste schreiben",
-    subtitle: "Bewertungen von Booking.com.",
+    subtitle: "",
     ratingSummary: "9,5 von 10 auf Booking.com",
+    scoreValue: "9,5",
+    scoreCaption: "15 Bewertungen auf Booking.com",
     countLabel: "15 Bewertungen",
     translatedBadge: "übersetzt",
-    ctaAll: "Alle Bewertungen auf Booking.com",
+    ctaAll: "Alle Bewertungen",
     ctaBook: "Termin anfragen",
   },
   faq: {
@@ -1088,7 +1108,7 @@ const de: Dictionary = {
     name: "Name *",
     namePlaceholder: "Max Mustermann",
     contactField: "Telefon oder E-Mail *",
-    contactPlaceholder: "+420 777 123 456 oder max@email.de",
+    contactPlaceholder: "Telefon oder E-Mail",
     arrival: "Anreise *",
     departure: "Abreise *",
     guests: "Personenzahl *",

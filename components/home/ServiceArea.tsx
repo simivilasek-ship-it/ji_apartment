@@ -18,7 +18,7 @@ export function ServiceArea({ locale }: { locale: Locale }) {
       className="border-t border-line bg-bg-alt py-16 md:py-20 lg:py-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
-        <Reveal className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <Reveal className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
             <h2 className="mb-6 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.location.title}
@@ -66,13 +66,13 @@ export function ServiceArea({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="min-h-[360px] overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:min-h-[440px] lg:min-h-[480px]">
+          <div className="min-h-[360px] overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:min-h-[440px] lg:min-h-0">
             <iframe
               src={GOOGLE_MAPS_EMBED}
               title={t.location.mapTitle}
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              className="block h-[360px] w-full border-0 sm:h-[440px] lg:h-[480px]"
+              className="block h-[360px] w-full border-0 sm:h-[440px] lg:h-full lg:min-h-[480px]"
             />
           </div>
         </Reveal>

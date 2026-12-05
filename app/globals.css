@@ -16,11 +16,17 @@
 
 @theme inline {
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: Georgia, "Times New Roman", ui-serif, serif;
+  --font-serif: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --nav-h: 76px;
+  --bg-alt: var(--color-bg-alt);
+}
+
+.text-wrap-balance {
+  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 @media (max-width: 768px) {
@@ -32,7 +38,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
     overflow-x: hidden;
   }
 
