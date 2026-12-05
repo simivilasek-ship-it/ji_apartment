@@ -20,9 +20,8 @@ export function ServiceArea({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <h2 className="relative mb-6 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
+            <h2 className="mb-6 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.location.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h2>
             <p className="mb-6 text-[15px] leading-[1.8] text-mid">{t.location.subtitle}</p>
 
@@ -67,11 +66,11 @@ export function ServiceArea({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(37,35,33,0.07)]">
+          <div className="min-h-[360px] overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:min-h-[440px] lg:min-h-[480px]">
             <iframe
               src={GOOGLE_MAPS_EMBED}
               title={t.location.mapTitle}
-              loading="lazy"
+              allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
               className="block h-[360px] w-full border-0 sm:h-[440px] lg:h-[480px]"
             />

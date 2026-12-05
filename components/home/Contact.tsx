@@ -75,9 +75,8 @@ export function Contact({ locale }: { locale: Locale }) {
             <p className="mb-3 block text-[11px] font-semibold tracking-[0.08em] text-soft uppercase">
               {t.contact.eyebrow}
             </p>
-            <h2 className="relative mb-6 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
+            <h2 className="mb-6 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.contact.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h2>
             <p className="mb-8 text-[15px] leading-[1.8] text-pretty text-mid">
               {t.contact.subtitle}

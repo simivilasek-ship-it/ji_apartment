@@ -23,9 +23,8 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             <p className="mb-3 text-xs font-semibold tracking-[2px] text-soft uppercase sm:tracking-[3px]">
               {t.privacy.eyebrow}
             </p>
-            <h1 className="relative mb-8 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
+            <h1 className="mb-8 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.privacy.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h1>
 
             <section className="mb-8">

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
@@ -12,6 +15,12 @@ import { sectionHref, type Locale } from "@/lib/site";
 
 export function Reviews({ locale }: { locale: Locale }) {
   const t = getDict(locale);
+  const [index, setIndex] = useState(0);
+  const total = guestReviews.length;
+  const review = guestReviews[index] ?? guestReviews[0];
+
+  const goPrev = () => setIndex((i) => (i - 1 + total) % total);
+  const goNext = () => setIndex((i) => (i + 1) % total);
 
   return (
     <section
@@ -34,31 +43,54 @@ export function Reviews({ locale }: { locale: Locale }) {
           </div>
         </SectionHeader>
 
-        <Reveal className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {guestReviews.map((review, idx) => (
-            <article
-              key={`${review.date}-${idx}`}
-              className="flex flex-col rounded-[14px] border border-line bg-card px-5 pt-7 pb-6 shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:px-7 sm:pt-8 sm:pb-7"
+        <Reveal>
+          <figure className="mx-auto max-w-[40ch] md:mx-0">
+            <blockquote className="m-0 font-serif text-[28px] leading-[1.35] text-dark">
+              „{review.text[locale]}“
+            </blockquote>
+            <figcaption className="mt-6 text-sm text-mid">
+              <span className="font-semibold text-dark">{review.name[locale]}</span>
+              <span className="text-soft">
+                {" "}
+                · Booking.com · {review.date}
+                {review.translated[locale] ? ` · ${t.reviews.translatedBadge}` : ""}
+              </span>
+            </figcaption>
+          </figure>
+
+          <div className="mt-8 flex items-center gap-4">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={t.gallery.prev}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card text-xl text-dark transition hover:border-dark/30"
             >
-              <p className="mb-6 flex-1 text-[15px] leading-[1.8] text-mid">
-                „{review.text[locale]}“
-              </p>
-              <div className="border-t border-line pt-[18px]">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-dark text-base font-bold text-white">
-                    {review.initial}
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-dark">{review.name[locale]}</div>
-                    <div className="mt-0.5 text-xs text-soft">
-                      Booking.com · {review.date}
-                      {review.translated[locale] ? ` · ${t.reviews.translatedBadge}` : ""}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+              ‹
+            </button>
+            <div className="flex items-center gap-2" role="tablist" aria-label={t.reviews.title}>
+              {guestReviews.map((_, i) => (
+                <button
+                  key={guestReviews[i].date + i}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`${i + 1} / ${total}`}
+                  onClick={() => setIndex(i)}
+                  className={`size-2.5 rounded-full transition ${
+                    i === index ? "bg-dark" : "bg-dark/25 hover:bg-dark/40"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={t.gallery.next}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card text-xl text-dark transition hover:border-dark/30"
+            >
+              ›
+            </button>
+          </div>
         </Reveal>
 
         <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -27,7 +27,7 @@ export function Services({ locale }: { locale: Locale }) {
   }, []);
 
   return (
-    <section id="apartman" className="bg-bg py-16 md:py-20 lg:py-[100px]">
+    <section id="apartman" className="overflow-x-hidden bg-bg py-16 md:py-20 lg:py-[100px]">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <SectionHeader
           align="center"

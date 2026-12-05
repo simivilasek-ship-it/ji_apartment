@@ -23,16 +23,11 @@ export function SectionHeader({
       {eyebrow ? (
         <p className="mb-3 block text-xs font-semibold tracking-[0.08em] text-soft uppercase">{eyebrow}</p>
       ) : null}
-      <h2 className="relative mb-4 pb-6 text-[clamp(1.75rem,5vw,3rem)] font-bold">
-        {title}
-        <span
-          className={`absolute bottom-0 h-0.5 w-8 rounded-sm bg-dark ${
-            isLeft ? "left-0" : "left-1/2 -translate-x-1/2"
-          }`}
-        />
-      </h2>
+      <h2 className="mb-4 text-[clamp(1.75rem,5vw,3rem)] font-bold">{title}</h2>
       {subtitle ? (
-        <p className={`max-w-[560px] text-base leading-[1.75] text-pretty text-mid ${isLeft ? "" : "mx-auto"}`}>{subtitle}</p>
+        <p className={`max-w-[560px] text-base leading-[1.75] text-pretty text-mid ${isLeft ? "" : "mx-auto"}`}>
+          {subtitle}
+        </p>
       ) : null}
       {children}
     </Reveal>

@@ -4,20 +4,6 @@ import { getDict, getPhotoByFile } from "@/lib/content";
 import { withBase } from "@/lib/paths";
 import type { Locale } from "@/lib/site";
 
-function IconCheck() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-4" aria-hidden="true">
-      <path
-        d="M5 12.5l4.5 4.5L19 7.5"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function About({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   const photo = getPhotoByFile("07-obyvak.jpg", locale);
@@ -39,26 +25,18 @@ export function About({ locale }: { locale: Locale }) {
           </div>
 
           <div>
-            <h2 className="relative mb-6 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
+            <h2 className="mb-6 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.direct.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h2>
             <p className="mb-3 text-[15px] leading-[1.8] text-pretty text-mid">{t.direct.p1}</p>
             <p className="mb-7 text-[15px] leading-[1.8] text-pretty text-mid">{t.direct.p2}</p>
-            <ul className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4">
               {t.direct.points.map((point) => (
-                <li key={point.title} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-bg-alt text-dark">
-                    <IconCheck />
-                  </span>
-                  <span className="text-[15px] leading-[1.6] text-mid">
-                    <strong className="font-semibold text-dark">{point.title}</strong>
-                    <br />
-                    {point.text}
-                  </span>
-                </li>
+                <p key={point.title} className="text-[15px] leading-[1.7] text-pretty text-mid">
+                  <strong className="font-semibold text-dark">{point.title}.</strong> {point.text}
+                </p>
               ))}
-            </ul>
+            </div>
           </div>
         </Reveal>
       </div>

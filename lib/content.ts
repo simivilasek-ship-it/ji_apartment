@@ -33,7 +33,7 @@ export const BOOKING_URL =
   "https://www.booking.com/hotel/cz/j-amp-i-apartment-crossroads-d1-d2-d52.cs.html";
 
 export const GOOGLE_MAPS_EMBED =
-  "https://maps.google.com/maps?q=St%C5%99edn%C3%AD+801,+664+42+Mod%C5%99ice&t=&z=14&ie=UTF8&iwloc=&output=embed";
+  "https://www.google.com/maps?q=St%C5%99edn%C3%AD+801%2C+664+42+Mod%C5%99ice&hl=cs&z=16&output=embed";
 export const GOOGLE_MAPS_LINK =
   "https://www.google.com/maps/search/?api=1&query=St%C5%99edn%C3%AD+801%2C+664+42+Mod%C5%99ice";
 

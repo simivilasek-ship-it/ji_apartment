@@ -16,7 +16,7 @@
 
 @theme inline {
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", ui-serif, serif;
 }
 
 :root {
@@ -33,12 +33,13 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
+    overflow-x: hidden;
   }
 
   body {
     background: var(--color-bg);
     color: var(--color-ink);
-    overflow-x: clip;
+    overflow-x: hidden;
     line-height: 1.6;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -355,11 +356,12 @@
  * ------------------------------------------------------------------------- */
 .apartment-coverflow {
   width: 100%;
-  overflow: visible;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 
 .apartment-coverflow-swiper {
-  overflow: visible !important;
+  overflow: hidden;
   padding: 12px 0 8px;
   perspective: 1200px;
 }
