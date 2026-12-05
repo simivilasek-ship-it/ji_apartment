@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/home/ContactForm";
-import { IconMail, IconPhone, IconPlace, IconWhatsApp } from "@/components/icons";
 import {
   ADDRESS_FULL,
   EMAIL,
@@ -15,49 +14,18 @@ import {
 } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
-function ContactCard({
-  href,
-  icon,
+function ContactLine({
   label,
-  value,
-  external,
+  children,
 }: {
-  href?: string;
-  icon: ReactNode;
   label: string;
-  value: string;
-  external?: boolean;
+  children: ReactNode;
 }) {
-  const className =
-    "flex items-center gap-[18px] rounded-[14px] border border-line bg-card px-6 py-4 shadow-[0_2px_8px_rgba(37,35,33,0.07)]";
-  const body = (
-    <>
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-bg-alt text-dark">
-        {icon}
-      </span>
-      <span className="min-w-0">
-        <span className="mb-0.5 block text-[11px] font-semibold tracking-[1px] text-soft uppercase">
-          {label}
-        </span>
-        <span
-          className={`block truncate text-[15px] font-semibold text-dark ${href ? "group-hover:text-accent" : ""}`}
-        >
-          {value}
-        </span>
-      </span>
-    </>
-  );
-
-  if (!href) return <div className={className}>{body}</div>;
-
   return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group ${className} no-underline transition duration-200 hover:-translate-y-0.5 hover:border-[rgba(168,131,79,0.35)] hover:shadow-[0_8px_24px_rgba(37,35,33,0.10)]`}
-    >
-      {body}
-    </a>
+    <div>
+      <p className="m-0 text-[11px] font-semibold tracking-[1px] text-soft uppercase">{label}</p>
+      <div className="mt-1.5 text-[15px] leading-snug font-semibold text-dark">{children}</div>
+    </div>
   );
 }
 
@@ -67,7 +35,7 @@ export function Contact({ locale }: { locale: Locale }) {
   return (
     <section
       id="kontakt"
-      className="border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
+      className="border-t border-line bg-bg pt-10 pb-16 md:pt-12 md:pb-20 lg:pt-14 lg:pb-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[64px]">
@@ -81,37 +49,52 @@ export function Contact({ locale }: { locale: Locale }) {
             <p className="mb-8 text-[15px] leading-[1.8] text-pretty text-mid">
               {t.contact.subtitle}
             </p>
-            <div className="grid grid-cols-1 gap-3.5">
-              <ContactCard
-                href={PHONE_HREF}
-                icon={<IconPhone />}
-                label={t.contact.phonePrimary}
-                value={PHONE_LABEL}
-              />
-              <ContactCard
-                href={PHONE_SECONDARY_HREF}
-                icon={<IconPhone />}
-                label={t.contact.phoneSecondary}
-                value={PHONE_SECONDARY_LABEL}
-              />
-              <ContactCard
-                href={whatsappHref(locale)}
-                icon={<IconWhatsApp />}
-                label={t.contact.whatsapp}
-                value={PHONE_LABEL}
-                external
-              />
-              <ContactCard
-                href={EMAIL_HREF}
-                icon={<IconMail />}
-                label={t.contact.email}
-                value={EMAIL}
-              />
-              <ContactCard
-                icon={<IconPlace />}
-                label={t.contact.address}
-                value={ADDRESS_FULL}
-              />
+
+            <div className="flex flex-col gap-5">
+              <div>
+                <p className="m-0 text-[11px] font-semibold tracking-[1px] text-soft uppercase">
+                  {t.contact.phonePrimary}
+                </p>
+                <a
+                  href={PHONE_HREF}
+                  className="mt-1.5 inline-block text-[28px] leading-tight font-semibold text-dark no-underline transition hover:text-accent"
+                >
+                  {PHONE_LABEL}
+                </a>
+              </div>
+
+              <ContactLine label={t.contact.phoneSecondary}>
+                <a
+                  href={PHONE_SECONDARY_HREF}
+                  className="text-dark no-underline transition hover:text-accent"
+                >
+                  {PHONE_SECONDARY_LABEL}
+                </a>
+              </ContactLine>
+
+              <ContactLine label={t.contact.whatsapp}>
+                <a
+                  href={whatsappHref(locale)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-dark no-underline transition hover:text-accent"
+                >
+                  {PHONE_LABEL}
+                </a>
+              </ContactLine>
+
+              <ContactLine label={t.contact.email}>
+                <a
+                  href={EMAIL_HREF}
+                  className="break-all text-dark no-underline transition hover:text-accent"
+                >
+                  {EMAIL}
+                </a>
+              </ContactLine>
+
+              <ContactLine label={t.contact.address}>
+                <p className="m-0 text-pretty">{ADDRESS_FULL}</p>
+              </ContactLine>
             </div>
           </div>
 

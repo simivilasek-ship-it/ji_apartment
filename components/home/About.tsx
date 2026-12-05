@@ -10,7 +10,10 @@ export function About({ locale }: { locale: Locale }) {
   const photo = getPhotoByFile("07-obyvak.jpg", locale);
 
   return (
-    <section id="proc-naprimo" className="border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]">
+    <section
+      id="proc-naprimo"
+      className="border-t border-line bg-bg pt-16 pb-10 md:pt-20 md:pb-12 lg:pt-[100px] lg:pb-12"
+    >
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="grid grid-cols-1 items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-16">
           <div className="mx-auto w-full max-w-[420px] md:mx-0">

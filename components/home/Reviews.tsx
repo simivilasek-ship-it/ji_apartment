@@ -16,7 +16,7 @@ export function Reviews({ locale }: { locale: Locale }) {
   return (
     <section
       id="recenze"
-      className="border-t border-line bg-bg-alt py-16 md:py-20 lg:py-[100px]"
+      className="border-t border-line bg-bg-alt pt-10 pb-16 md:pt-12 md:pb-20 lg:pt-14 lg:pb-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal>
@@ -37,15 +37,15 @@ export function Reviews({ locale }: { locale: Locale }) {
                 <p className="mt-3 text-sm leading-snug text-mid">{t.reviews.scoreCaption}</p>
               </div>
 
-              <div className="flex flex-col flex-wrap gap-3 md:flex-row">
-                <Link href={sectionHref(locale, "kontakt")} className={ctaPrimary}>
+              <div className="flex w-full max-w-[280px] flex-col gap-3">
+                <Link href={sectionHref(locale, "kontakt")} className={`${ctaPrimary} w-full`}>
                   {t.reviews.ctaBook}
                 </Link>
                 <a
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={ctaAccentOutline}
+                  className={`${ctaAccentOutline} w-full`}
                 >
                   {t.reviews.ctaAll}
                 </a>

@@ -15,7 +15,7 @@ export function ServiceArea({ locale }: { locale: Locale }) {
   return (
     <section
       id="lokalita"
-      className="border-t border-line bg-bg-alt py-16 md:py-20 lg:py-[100px]"
+      className="border-t border-line bg-bg-alt pt-16 pb-10 md:pt-20 md:pb-12 lg:pt-[100px] lg:pb-12"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
