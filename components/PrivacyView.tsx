@@ -20,12 +20,12 @@ export function PrivacyView({ locale }: { locale: Locale }) {
       <main>
         <article className="bg-bg px-6 pt-[calc(var(--nav-h)+32px)] pb-20 sm:pt-[calc(var(--nav-h)+56px)] sm:pb-24">
           <div className="mx-auto max-w-[760px]">
-            <p className="mb-3 text-xs font-semibold tracking-[2px] text-accent uppercase sm:tracking-[3px]">
+            <p className="mb-3 text-xs font-semibold tracking-[2px] text-soft uppercase sm:tracking-[3px]">
               {t.privacy.eyebrow}
             </p>
             <h1 className="relative mb-8 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.privacy.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-accent" />
+              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h1>
 
             <section className="mb-8">

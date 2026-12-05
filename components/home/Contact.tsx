@@ -29,10 +29,10 @@ function ContactCard({
   external?: boolean;
 }) {
   const className =
-    "flex items-center gap-[18px] rounded-[14px] border border-line bg-card px-6 py-4 shadow-[0_2px_8px_rgba(47,35,28,0.07)]";
+    "flex items-center gap-[18px] rounded-[14px] border border-line bg-card px-6 py-4 shadow-[0_2px_8px_rgba(37,35,33,0.07)]";
   const body = (
     <>
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-[rgba(139,94,60,0.12)] text-accent">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-bg-alt text-dark">
         {icon}
       </span>
       <span className="min-w-0">
@@ -54,7 +54,7 @@ function ContactCard({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group ${className} no-underline transition duration-200 hover:-translate-y-0.5 hover:border-[rgba(139,94,60,0.3)] hover:shadow-[0_8px_24px_rgba(47,35,28,0.10)]`}
+      className={`group ${className} no-underline transition duration-200 hover:-translate-y-0.5 hover:border-[rgba(168,131,79,0.35)] hover:shadow-[0_8px_24px_rgba(37,35,33,0.10)]`}
     >
       {body}
     </a>
@@ -72,12 +72,12 @@ export function Contact({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[64px]">
           <div>
-            <p className="mb-3 block text-[11px] font-semibold tracking-[0.08em] text-accent uppercase">
+            <p className="mb-3 block text-[11px] font-semibold tracking-[0.08em] text-soft uppercase">
               {t.contact.eyebrow}
             </p>
             <h2 className="relative mb-6 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.contact.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-accent" />
+              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h2>
             <p className="mb-8 text-[15px] leading-[1.8] text-pretty text-mid">
               {t.contact.subtitle}

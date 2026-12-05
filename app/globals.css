@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #f5efe8;
-  --color-bg-alt: #ede4da;
-  --color-dark: #2f231c;
-  --color-accent: #8b5e3c;
-  --color-accent-lt: #754d30;
-  --color-accent-warm: #c9a382;
-  --color-ink: #2b211b;
-  --color-mid: #5a4a40;
-  --color-soft: #756358;
+  --color-bg: #f1f0ee;
+  --color-bg-alt: #e3e1de;
+  --color-dark: #3b3936;
+  --color-accent: #a8834f;
+  --color-accent-lt: #8f6e3f;
+  --color-accent-warm: #c4a574;
+  --color-ink: #252321;
+  --color-mid: #45423e;
+  --color-soft: #5f5b56;
   --color-card: #ffffff;
-  --color-line: rgba(47, 35, 28, 0.12);
+  --color-line: rgba(37, 35, 33, 0.12);
 }
 
 @theme inline {
@@ -72,7 +72,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-accent);
+    background: var(--color-dark);
     border-radius: 3px;
   }
 }
@@ -97,6 +97,379 @@
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ *  Hero (layout jako psisalonpucci.cz, barvy JI)
+ * ------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.hero-media {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-height: 62svh;
+  flex-shrink: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 70%, transparent 100%);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+.hero-shell {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: -24px auto 0;
+  padding: 0 20px 40px;
+}
+
+.hero-copy {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--color-ink);
+}
+
+.hero-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+}
+
+.hero h1 {
+  max-width: 14em;
+  margin: 10px 0 0;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.hero-sub {
+  max-width: 36em;
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-mid);
+}
+
+.hero-actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hero-btn-solid {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.hero-btn-solid:hover {
+  background: var(--color-accent-lt);
+  color: #fff;
+}
+
+.hero-btn-call {
+  width: 100%;
+  border: 1.5px solid var(--color-dark);
+  background: transparent;
+  color: var(--color-dark);
+  white-space: nowrap;
+}
+
+.hero-btn-call:hover {
+  background: rgba(37, 35, 33, 0.06);
+  transform: translateY(-2px);
+}
+
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--color-dark);
+}
+
+.hero-tick {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-dark);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-dark);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 920px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 96px;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    aspect-ratio: auto;
+    width: 50%;
+    max-height: none;
+    min-height: 0;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 18%, #000 40%);
+  }
+
+  .hero-photo {
+    object-position: center 28%;
+  }
+
+  .hero-shell {
+    margin: 0 auto;
+    padding: 56px 24px;
+    transform: translateY(-48px);
+  }
+
+  .hero-copy {
+    width: 46%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 4.4vw, 3.625rem);
+    line-height: 1.12;
+  }
+
+  .hero-kicker {
+    font-size: 12px;
+  }
+
+  .hero-sub {
+    max-width: 480px;
+    margin-top: 18px;
+    font-size: clamp(0.95rem, 1.6vw, 1.125rem);
+    color: var(--color-ink);
+  }
+
+  .hero-actions {
+    width: auto;
+    flex-flow: wrap;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .hero-btn {
+    width: auto;
+    min-height: 48px;
+  }
+
+  .hero-btn-call {
+    width: auto;
+    border-width: 2px;
+    padding: 12px 22px;
+  }
+
+  .hero-facts {
+    flex-flow: wrap;
+    gap: 14px 32px;
+  }
+
+  .hero-facts li {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .hero-btn-call:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ *  Apartmán — Swiper coverflow
+ * ------------------------------------------------------------------------- */
+.apartment-coverflow {
+  width: 100%;
+  overflow: visible;
+}
+
+.apartment-coverflow-swiper {
+  overflow: visible !important;
+  padding: 12px 0 8px;
+  perspective: 1200px;
+}
+
+.apartment-coverflow-swiper .swiper-wrapper {
+  align-items: stretch;
+  transition-timing-function: ease-out !important;
+}
+
+.apartment-coverflow-swiper .apartment-coverflow-slide {
+  width: 72vw;
+  height: auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .apartment-coverflow-swiper .apartment-coverflow-slide {
+    width: 420px;
+  }
+}
+
+.apartment-coverflow-card {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.apartment-coverflow-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-bg-alt);
+  box-shadow: 0 18px 40px rgba(37, 35, 33, 0.16);
+}
+
+.apartment-coverflow-title {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 2.25rem 1rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(37, 35, 33, 0.72) 100%);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.apartment-coverflow-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(37, 35, 33, 0.25);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.6s ease-out;
+}
+
+.apartment-coverflow-slide.swiper-slide-active .apartment-coverflow-dim {
+  opacity: 0;
+}
+
+.apartment-coverflow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.apartment-coverflow-nav {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.apartment-coverflow-nav:hover {
+  background: #fff;
+  border-color: rgba(37, 35, 33, 0.28);
+}
+
+.apartment-coverflow-counter {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apartment-coverflow-dim {
     transition: none;
   }
 }
@@ -133,7 +506,7 @@
     gap: 4px;
     overflow-y: auto;
     border-bottom: 1px solid var(--color-line);
-    background: rgba(245, 239, 232, 0.98);
+    background: rgba(241, 240, 238, 0.98);
     padding: 24px 0 36px;
     visibility: hidden;
     backdrop-filter: blur(16px);

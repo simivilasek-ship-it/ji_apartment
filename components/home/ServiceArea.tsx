@@ -22,13 +22,13 @@ export function ServiceArea({ locale }: { locale: Locale }) {
           <div>
             <h2 className="relative mb-6 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.location.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-accent" />
+              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h2>
             <p className="mb-6 text-[15px] leading-[1.8] text-mid">{t.location.subtitle}</p>
 
-            <div className="rounded-[14px] border border-line bg-card px-6 py-6 shadow-[0_2px_8px_rgba(47,35,28,0.07)] sm:px-7">
+            <div className="rounded-[14px] border border-line bg-card px-6 py-6 shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:px-7">
               <div className="mb-5 flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[rgba(139,94,60,0.12)] text-accent">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-bg-alt text-dark">
                   <IconPlace />
                 </span>
                 <div>
@@ -67,7 +67,7 @@ export function ServiceArea({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(47,35,28,0.07)]">
+          <div className="overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_2px_8px_rgba(37,35,33,0.07)]">
             <iframe
               src={GOOGLE_MAPS_EMBED}
               title={t.location.mapTitle}

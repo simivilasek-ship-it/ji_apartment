@@ -23,8 +23,8 @@ export function Faq({ locale }: { locale: Locale }) {
             return (
               <div
                 key={item.q.cs}
-                className={`rounded-[14px] border bg-card shadow-[0_2px_8px_rgba(47,35,28,0.05)] transition-colors duration-200 ${
-                  isOpen ? "border-[rgba(139,94,60,0.4)]" : "border-line"
+                className={`rounded-[14px] border bg-card shadow-[0_2px_8px_rgba(37,35,33,0.05)] transition-colors duration-200 ${
+                  isOpen ? "border-dark/35" : "border-line"
                 }`}
               >
                 <h3>
@@ -34,12 +34,12 @@ export function Faq({ locale }: { locale: Locale }) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[14px] px-6 py-5 text-left font-sans text-base font-semibold text-dark transition-colors duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-md:px-5"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[14px] px-6 py-5 text-left font-sans text-base font-semibold text-dark transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-md:px-5"
                   >
                     <span>{item.q[locale]}</span>
                     <span
                       aria-hidden="true"
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-[rgba(139,94,60,0.12)] text-accent transition-transform duration-300 ${
+                      className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-bg-alt text-dark transition-transform duration-300 ${
                         isOpen ? "rotate-45" : ""
                       }`}
                     >

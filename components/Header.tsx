@@ -15,8 +15,6 @@ import {
 
 export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
   const t = getDict(locale);
-  const isHome = page === "home";
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
 
@@ -33,7 +31,6 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY || document.documentElement.scrollTop;
-      setScrolled(y > 8);
       let id = "";
       document.querySelectorAll("section[id]").forEach((section) => {
         const el = section as HTMLElement;
@@ -50,16 +47,8 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
     };
   }, []);
 
-  const overHero = isHome && !scrolled && !open;
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-[1000] h-[var(--nav-h)] border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        overHero
-          ? "border-transparent bg-transparent"
-          : "border-line bg-[rgba(245,239,232,0.97)] backdrop-blur-[16px]"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-[1000] h-[var(--nav-h)] border-b border-line bg-[rgba(241,240,238,0.97)] backdrop-blur-[16px]">
       <nav className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-6">
         <Link
           href={routes.home[locale]}
@@ -67,7 +56,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
           onClick={() => setOpen(false)}
           aria-label="JI APARTMENT"
         >
-          <BrandLogo light={overHero} priority />
+          <BrandLogo priority />
         </Link>
 
         <ul className={`nav-menu flex list-none items-center gap-0.5 ${open ? "is-open" : ""}`}>
@@ -76,12 +65,8 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`rounded-lg px-2.5 py-2 text-sm font-medium no-underline transition duration-200 xl:px-3 ${
-                  overHero
-                    ? "text-white hover:bg-white/10 max-lg:text-dark max-lg:hover:bg-black/5"
-                    : `hover:bg-[rgba(47,35,28,0.06)] hover:text-dark ${
-                        current === link.id ? "text-accent" : "text-mid"
-                      }`
+                className={`rounded-lg px-2.5 py-2 text-sm font-medium no-underline transition duration-200 hover:bg-[rgba(37,35,33,0.06)] hover:text-dark xl:px-3 ${
+                  current === link.id ? "text-dark" : "text-mid"
                 }`}
               >
                 {link.label}
@@ -104,13 +89,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
                   onClick={() => setOpen(false)}
                   aria-current={l === locale ? "page" : undefined}
                   className={`rounded-md px-2 py-1 text-xs font-semibold no-underline transition ${
-                    l === locale
-                      ? overHero
-                        ? "bg-white/15 text-white max-lg:bg-accent max-lg:text-white"
-                        : "bg-accent text-white"
-                      : overHero
-                        ? "text-white/75 hover:text-white max-lg:text-mid max-lg:hover:text-dark"
-                        : "text-mid hover:text-dark"
+                    l === locale ? "bg-accent text-white" : "text-mid hover:text-dark"
                   }`}
                 >
                   {localeLabels[l].short}
@@ -142,10 +121,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
           onClick={() => setOpen((value) => !value)}
         >
           {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className={`block h-0.5 w-6 rounded-sm transition-colors duration-300 ${overHero ? "bg-white" : "bg-dark"}`}
-            />
+            <span key={i} className="block h-0.5 w-6 rounded-sm bg-dark transition-colors duration-300" />
           ))}
         </button>
       </nav>

@@ -34,21 +34,21 @@ export function About({ locale }: { locale: Locale }) {
               height={photo.height}
               loading="lazy"
               sizes="(min-width: 768px) 420px, 380px"
-              className="aspect-[3/4] h-auto w-full rounded-[14px] border border-line object-cover shadow-[0_8px_32px_rgba(47,35,28,0.10)]"
+              className="aspect-[3/4] h-auto w-full rounded-[14px] border border-line object-cover shadow-[0_8px_32px_rgba(37,35,33,0.10)]"
             />
           </div>
 
           <div>
             <h2 className="relative mb-6 pb-[22px] text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
               {t.direct.title}
-              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-accent" />
+              <span className="absolute bottom-0 left-0 h-0.5 w-8 rounded-sm bg-dark" />
             </h2>
             <p className="mb-3 text-[15px] leading-[1.8] text-pretty text-mid">{t.direct.p1}</p>
             <p className="mb-7 text-[15px] leading-[1.8] text-pretty text-mid">{t.direct.p2}</p>
             <ul className="flex flex-col gap-4">
               {t.direct.points.map((point) => (
                 <li key={point.title} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[rgba(139,94,60,0.12)] text-accent">
+                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-bg-alt text-dark">
                     <IconCheck />
                   </span>
                   <span className="text-[15px] leading-[1.6] text-mid">

@@ -33,7 +33,7 @@ export function MobileStickyBar({ locale }: { locale: Locale }) {
       aria-label={`${t.sticky.call} ${PHONE_LABEL}`}
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : undefined}
-      className={`fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] z-[900] hidden size-14 items-center justify-center rounded-full bg-accent text-white no-underline shadow-[0_6px_24px_rgba(139,94,60,0.4)] transition-[opacity,transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-accent-lt hover:shadow-[0_10px_30px_rgba(139,94,60,0.5)] max-lg:flex ${
+      className={`fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] z-[900] hidden size-14 items-center justify-center rounded-full bg-accent text-white no-underline shadow-[0_6px_24px_rgba(168,131,79,0.4)] transition-[opacity,transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-accent-lt hover:shadow-[0_10px_30px_rgba(168,131,79,0.5)] max-lg:flex ${
         hidden ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >

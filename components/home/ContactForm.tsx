@@ -176,7 +176,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative flex flex-col gap-5 rounded-[14px] border border-line bg-card px-10 py-11 shadow-[0_8px_32px_rgba(47,35,28,0.08)] max-md:px-5 max-md:py-7"
+      className="relative flex flex-col gap-5 rounded-[14px] border border-line bg-card px-10 py-11 shadow-[0_8px_32px_rgba(37,35,33,0.08)] max-md:px-5 max-md:py-7"
     >
       <div>
         <h3 className="mb-1 text-xl font-bold text-dark">{t.contact.formTitle}</h3>
