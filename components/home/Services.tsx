@@ -45,8 +45,7 @@ export function Services({ locale }: { locale: Locale }) {
               centeredSlides
               slidesPerView="auto"
               slideToClickedSlide
-              loop
-              loopAdditionalSlides={2}
+              loop={false}
               speed={600}
               coverflowEffect={{
                 rotate: 35,

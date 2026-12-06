@@ -580,6 +580,8 @@ const cs = {
       "Bez poplatků Bookingu",
     ],
     ratingBar: "9,5/10 na Booking.com",
+    factsLinePrimary: "3 ložnice, 2 koupelny, kuchyňka",
+    factsLineSecondary: "9,5/10 na Booking.com · bez poplatků Bookingu",
   },
   apartment: {
     title: "Co v apartmánu najdete",
@@ -794,6 +796,8 @@ const en: Dictionary = {
       "No Booking.com fees",
     ],
     ratingBar: "9.5/10 on Booking.com",
+    factsLinePrimary: "3 bedrooms, 2 bathrooms, kitchenette",
+    factsLineSecondary: "9.5/10 on Booking.com · no Booking.com fees",
   },
   apartment: {
     title: "What you will find in the apartment",
@@ -1006,6 +1010,8 @@ const de: Dictionary = {
       "Ohne Booking-Gebühren",
     ],
     ratingBar: "9,5/10 auf Booking.com",
+    factsLinePrimary: "3 Schlafzimmer, 2 Bäder, Kochnische",
+    factsLineSecondary: "9,5/10 auf Booking.com · ohne Booking-Gebühren",
   },
   apartment: {
     title: "Was Sie in der Wohnung finden",

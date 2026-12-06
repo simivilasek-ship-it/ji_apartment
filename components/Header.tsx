@@ -17,7 +17,6 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
   const t = getDict(locale);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
-
   const links: { href: string; id: string; label: string }[] = [
     { href: sectionHref(locale, "apartman"), id: "apartman", label: t.nav.apartment },
     { href: sectionHref(locale, "galerie"), id: "galerie", label: t.nav.gallery },
@@ -48,7 +47,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[1000] h-[var(--nav-h)] border-b border-line bg-[rgba(241,240,238,0.97)] backdrop-blur-[16px]">
+    <header className="fixed inset-x-0 top-0 z-[1000] h-[var(--nav-h)] border-b-0 bg-[rgba(241,240,238,0.97)] backdrop-blur-[16px]">
       <nav className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-6">
         <Link
           href={routes.home[locale]}

@@ -13,7 +13,7 @@ const montserrat = Montserrat({
 export const siteViewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#a8834f",
+  themeColor: "#6f584c",
 };
 
 export function DocumentShell({

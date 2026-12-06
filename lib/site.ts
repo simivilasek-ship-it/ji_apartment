@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.jiapartment.cz"; // TODO potvrdit finalni domenu
 export const SITE_NAME = "JI APARTMENT";
-export const SITE_OG_IMAGE = "/photos/10-loznice-manzelska.jpg";
+export const SITE_OG_IMAGE = "/photos/04-exterier-vchod.jpg";
 
 export const locales = ["cs", "en", "de"] as const;
 export type Locale = (typeof locales)[number];

@@ -26,7 +26,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         }}
       />
       <Header locale={locale} page="home" />
-      <main>
+      <main className="pb-[72px] lg:pb-0">
         <Hero locale={locale} />
         <Services locale={locale} />
         <Portfolio locale={locale} />
