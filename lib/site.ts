@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.jiapartment.cz"; // TODO potvrdit finalni domenu
+export const SITE_URL = "https://ubytovanivmodricich.cz";
 export const SITE_NAME = "JI APARTMENT";
 export const SITE_OG_IMAGE = "/photos/04-exterier-vchod.jpg";
 
