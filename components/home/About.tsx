@@ -22,7 +22,8 @@ export function About({ locale }: { locale: Locale }) {
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
-              loading="lazy"
+              preload
+              fetchPriority="high"
               sizes="(min-width: 768px) 420px, 100vw"
               className="aspect-[4/5] h-auto w-full rounded-[14px] border border-line object-cover shadow-[0_8px_32px_rgba(37,35,33,0.10)]"
             />

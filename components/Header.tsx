@@ -112,17 +112,28 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
           </li>
         </ul>
 
-        <button
-          type="button"
-          className={`menu-toggle -mr-2 flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] border-0 bg-transparent p-0 lg:hidden ${open ? "is-open" : ""}`}
-          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="block h-0.5 w-6 rounded-sm bg-dark transition-colors duration-300" />
-          ))}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <a
+            href={PHONE_HREF}
+            aria-label={`${t.nav.call} ${PHONE_LABEL}`}
+            className="inline-flex size-11 items-center justify-center rounded-lg bg-accent text-white no-underline"
+          >
+            <svg viewBox="0 0 24 24" className="size-5 shrink-0 fill-current" aria-hidden="true">
+              <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            className={`menu-toggle -mr-2 flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] border-0 bg-transparent p-0 ${open ? "is-open" : ""}`}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="block h-0.5 w-6 rounded-sm bg-dark transition-colors duration-300" />
+            ))}
+          </button>
+        </div>
       </nav>
     </header>
   );

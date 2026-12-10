@@ -3,7 +3,6 @@ import { Reveal } from "@/components/Reveal";
 import {
   BOOKING_RATING,
   BOOKING_URL,
-  ctaAccentOutline,
   ctaPrimary,
   getDict,
   guestReviews,
@@ -37,7 +36,7 @@ export function Reviews({ locale }: { locale: Locale }) {
                 <p className="mt-3 text-sm leading-snug text-mid">{t.reviews.scoreCaption}</p>
               </div>
 
-              <div className="flex w-full max-w-[280px] flex-col gap-3">
+              <div className="flex w-full max-w-[280px] flex-col items-start gap-3">
                 <Link href={sectionHref(locale, "kontakt")} className={`${ctaPrimary} w-full`}>
                   {t.reviews.ctaBook}
                 </Link>
@@ -45,7 +44,7 @@ export function Reviews({ locale }: { locale: Locale }) {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${ctaAccentOutline} w-full`}
+                  className="text-sm font-semibold text-accent no-underline transition hover:text-accent-lt"
                 >
                   {t.reviews.ctaAll}
                 </a>

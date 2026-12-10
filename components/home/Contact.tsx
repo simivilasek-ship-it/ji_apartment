@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/home/ContactForm";
+import { IconWhatsApp } from "@/components/icons";
 import {
   ADDRESS_FULL,
   EMAIL,
   EMAIL_HREF,
+  ctaPrimary,
   getDict,
   PHONE_HREF,
   PHONE_LABEL,
@@ -63,23 +65,22 @@ export function Contact({ locale }: { locale: Locale }) {
                 </a>
               </div>
 
+              <a
+                href={whatsappHref(locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${ctaPrimary} gap-2.5 max-md:w-full`}
+              >
+                <IconWhatsApp className="size-5 shrink-0" />
+                <span>{t.contact.whatsappCta}</span>
+              </a>
+
               <ContactLine label={t.contact.phoneSecondary}>
                 <a
                   href={PHONE_SECONDARY_HREF}
                   className="text-dark no-underline transition hover:text-accent"
                 >
                   {PHONE_SECONDARY_LABEL}
-                </a>
-              </ContactLine>
-
-              <ContactLine label={t.contact.whatsapp}>
-                <a
-                  href={whatsappHref(locale)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-dark no-underline transition hover:text-accent"
-                >
-                  {PHONE_LABEL}
                 </a>
               </ContactLine>
 

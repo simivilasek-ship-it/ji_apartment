@@ -77,7 +77,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
       return;
     }
 
-    if (Date.now() - mountedAt.current < 2000) {
+    if (Date.now() - mountedAt.current < 800) {
       setStatus("error");
       setErrorKind("tooFast");
       return;

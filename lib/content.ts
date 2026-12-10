@@ -568,7 +568,7 @@ const cs = {
     language: "Jazyk",
   },
   hero: {
-    eyebrow: "Střední 801, Modřice · Ivana Skalníková",
+    eyebrow: "Střední 801, Modřice",
     title: "Apartmán v Modřicích u Brna pro až 7 lidí",
     subtitle:
       "Celé patro rodinného domu s parkováním zdarma, od 1 800 Kč za noc.",
@@ -620,7 +620,7 @@ const cs = {
       { label: "Domácí mazlíčci", value: "Bez zvířat" },
       { label: "Platba", value: "Hotově na místě" },
     ],
-    cta: "Poptat termín",
+    cta: "Ověřit termín a cenu",
   },
   direct: {
     title: "Proč rezervovat napřímo",
@@ -644,7 +644,7 @@ const cs = {
         text: "Domluvíme se v obou jazycích.",
       },
     ],
-    cta: "Poptat termín",
+    cta: "Rezervovat napřímo",
   },
   reviews: {
     eyebrow: "Booking.com",
@@ -655,7 +655,7 @@ const cs = {
     scoreCaption: "15 recenzí na Booking.com",
     countLabel: "15 recenzí",
     translatedBadge: "přeloženo",
-    ctaAll: "Všechny recenze",
+    ctaAll: "Všechny recenze na Booking.com →",
     ctaBook: "Poptat termín",
   },
   faq: {
@@ -677,6 +677,7 @@ const cs = {
     phonePrimary: "Telefon",
     phoneSecondary: "Druhý telefon",
     whatsapp: "WhatsApp",
+    whatsappCta: "Napsat na WhatsApp",
     email: "E-mail",
     address: "Adresa",
     formTitle: "Poptat termín",
@@ -715,6 +716,7 @@ const cs = {
   sticky: {
     call: "Zavolat",
     dates: "Poptat termín",
+    whatsapp: "WhatsApp",
   },
   footer: {
     description: "Apartmán v patře rodinného domu v Modřicích u Brna až pro 7 osob.",
@@ -784,7 +786,7 @@ const en: Dictionary = {
     language: "Language",
   },
   hero: {
-    eyebrow: "Střední 801, Modřice · Ivana Skalníková",
+    eyebrow: "Střední 801, Modřice",
     title: "Apartment in Modřice near Brno for up to 7 guests",
     subtitle:
       "Entire upstairs floor of a family house with free parking, from 1,800 CZK per night.",
@@ -836,7 +838,7 @@ const en: Dictionary = {
       { label: "Pets", value: "No pets" },
       { label: "Payment", value: "Cash on site" },
     ],
-    cta: "Request dates",
+    cta: "Check dates & price",
   },
   direct: {
     title: "Why book direct",
@@ -860,7 +862,7 @@ const en: Dictionary = {
         text: "We can talk in both languages.",
       },
     ],
-    cta: "Request dates",
+    cta: "Book direct",
   },
   reviews: {
     eyebrow: "Booking.com",
@@ -871,7 +873,7 @@ const en: Dictionary = {
     scoreCaption: "15 reviews on Booking.com",
     countLabel: "15 reviews",
     translatedBadge: "translated",
-    ctaAll: "All reviews",
+    ctaAll: "All reviews on Booking.com →",
     ctaBook: "Request dates",
   },
   faq: {
@@ -893,6 +895,7 @@ const en: Dictionary = {
     phonePrimary: "Phone",
     phoneSecondary: "Second phone",
     whatsapp: "WhatsApp",
+    whatsappCta: "Message on WhatsApp",
     email: "E-mail",
     address: "Address",
     formTitle: "Request dates",
@@ -931,6 +934,7 @@ const en: Dictionary = {
   sticky: {
     call: "Call",
     dates: "Request dates",
+    whatsapp: "WhatsApp",
   },
   footer: {
     description: "Upstairs apartment in a family house in Modřice near Brno for up to 7 guests.",
@@ -998,7 +1002,7 @@ const de: Dictionary = {
     language: "Sprache",
   },
   hero: {
-    eyebrow: "Střední 801, Modřice · Ivana Skalníková",
+    eyebrow: "Střední 801, Modřice",
     title: "Ferienwohnung in Modřice bei Brünn für bis zu 7 Gäste",
     subtitle:
       "Ganzes Obergeschoss im Einfamilienhaus mit kostenlosem Parkplatz, ab 1.800 CZK pro Nacht.",
@@ -1050,7 +1054,7 @@ const de: Dictionary = {
       { label: "Haustiere", value: "Keine Haustiere" },
       { label: "Zahlung", value: "Bar vor Ort" },
     ],
-    cta: "Termin anfragen",
+    cta: "Termin und Preis prüfen",
   },
   direct: {
     title: "Warum direkt buchen",
@@ -1074,7 +1078,7 @@ const de: Dictionary = {
         text: "Wir sprechen uns in beiden Sprachen.",
       },
     ],
-    cta: "Termin anfragen",
+    cta: "Direkt buchen",
   },
   reviews: {
     eyebrow: "Booking.com",
@@ -1085,7 +1089,7 @@ const de: Dictionary = {
     scoreCaption: "15 Bewertungen auf Booking.com",
     countLabel: "15 Bewertungen",
     translatedBadge: "übersetzt",
-    ctaAll: "Alle Bewertungen",
+    ctaAll: "Alle Bewertungen auf Booking.com →",
     ctaBook: "Termin anfragen",
   },
   faq: {
@@ -1107,6 +1111,7 @@ const de: Dictionary = {
     phonePrimary: "Telefon",
     phoneSecondary: "Zweites Telefon",
     whatsapp: "WhatsApp",
+    whatsappCta: "Per WhatsApp schreiben",
     email: "E-Mail",
     address: "Adresse",
     formTitle: "Termin anfragen",
@@ -1145,6 +1150,7 @@ const de: Dictionary = {
   sticky: {
     call: "Anrufen",
     dates: "Termin anfragen",
+    whatsapp: "WhatsApp",
   },
   footer: {
     description: "Wohnung im Obergeschoss eines Einfamilienhauses in Modřice bei Brünn für bis zu 7 Gäste.",
