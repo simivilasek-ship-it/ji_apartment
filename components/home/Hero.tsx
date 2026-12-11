@@ -29,6 +29,7 @@ export function Hero({ locale }: { locale: Locale }) {
           <p className="hero-kicker">{t.hero.eyebrow}</p>
           <h1 id="hero-heading">{t.hero.title}</h1>
           <p className="hero-sub">{t.hero.subtitle}</p>
+          <p className="hero-sub hero-price">{t.hero.priceLine}</p>
 
           <div className="hero-actions">
             <Link href={sectionHref(locale, "kontakt")} className="hero-btn hero-btn-solid">

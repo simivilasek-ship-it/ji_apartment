@@ -449,9 +449,9 @@ export const faqItems: { q: L; a: L }[] = [
       de: "Ist der Parkplatz kostenlos?",
     },
     a: {
-      cs: "Ano, zaparkujete zdarma přímo u domu.",
-      en: "Yes, you park free of charge right by the house.",
-      de: "Ja, Sie parken kostenlos direkt am Haus.",
+      cs: "Parkování zdarma pro maximálně dvě osobní auta přímo na našem pozemku u domu. V okolí jsou placené modré zóny.",
+      en: "Free parking for up to two cars on our property by the house. Paid blue zones nearby.",
+      de: "Kostenloses Parken für maximal zwei Pkw direkt auf unserem Grundstück am Haus. In der Umgebung gibt es gebührenpflichtige blaue Zonen.",
     },
   },
   {
@@ -497,9 +497,9 @@ export const faqItems: { q: L; a: L }[] = [
       de: "Wie bezahle ich?",
     },
     a: {
-      cs: "Hotově na místě při příjezdu.",
-      en: "In cash on site on arrival.",
-      de: "Bar vor Ort bei der Ankunft.",
+      cs: "Převodem na fakturu.",
+      en: "By bank transfer against invoice.",
+      de: "Per Überweisung auf Rechnung.",
     },
   },
   {
@@ -549,7 +549,7 @@ const cs = {
   meta: {
     title: "Apartmán Modřice u Brna | JI APARTMENT, ubytování až pro 7 osob",
     description:
-      "Apartmán v Modřicích u Brna až pro 7 osob od 1 800 Kč za noc. Tři ložnice, dvě koupelny, parkování zdarma u domu. Rezervace napřímo u majitelky.",
+      "Apartmán v Modřicích na rozcestí D1, D2 a D52 až pro 7 osob od 1 800 Kč za noc. Tři ložnice, dvě koupelny, parkování zdarma u domu. Rezervace napřímo.",
     privacyTitle: "Ochrana osobních údajů | JI APARTMENT",
     privacyDescription: "Informace o zpracování osobních údajů pro poptávku ubytování JI APARTMENT.",
   },
@@ -569,25 +569,23 @@ const cs = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Apartmán v Modřicích u Brna pro až 7 lidí",
+    title: "Apartmán v Modřicích na rozcestí křižovatek D1, D2 a D52",
     subtitle:
-      "Celé patro rodinného domu s parkováním zdarma, od 1 800 Kč za noc.",
+      "Celé podkrovní patro rodinného domu s výhledem do klidné ulice i zahrady.",
+    priceLine: "Od 1 800 Kč za noc.",
     ctaDates: "Poptat termín",
     ctaCall: "Zavolat",
     ctaPhotos: "Prohlédnout fotky",
-    bullets: [
-      "3 ložnice, 2 koupelny, kuchyňka",
-      "Bez poplatků Bookingu",
-    ],
+    bullets: ["3 ložnice, 2 koupelny, kuchyňka"],
     ratingBar: "9,5/10 na Booking.com",
     factsLinePrimary: "3 ložnice, 2 koupelny, kuchyňka",
-    factsLineSecondary: "9,5/10 na Booking.com · bez poplatků Bookingu",
+    factsLineSecondary: "9,5/10 na Booking.com",
   },
   apartment: {
     title: "Co v apartmánu najdete",
     subtitle: "Horní patro domu pro vás. Tři ložnice, dvě koupelny a kuchyňka.",
     extras: [
-      "Parkování zdarma přímo u domu",
+      "Parkování zdarma pro maximálně dvě osobní auta přímo na našem pozemku u domu. V okolí jsou placené modré zóny.",
       "Dětská židlička na místě, postýlku domluvíme předem",
       "Wi-Fi zdarma",
     ],
@@ -612,36 +610,32 @@ const cs = {
     currency: "Kč",
     pricesHeading: "Cena za noc",
     termsHeading: "Podmínky pobytu",
-    note: "V ceně je ložní prádlo, ručníky i úklid. Platí se hotově na místě.",
+    note: "V ceně je ložní prádlo, ručníky i úklid. Platí se převodem na fakturu.",
     terms: [
       { label: "Minimální pobyt", value: "2 noci" },
       { label: "Příjezd (check-in)", value: "16:00–21:00" },
       { label: "Odjezd (check-out)", value: "do 11:00" },
       { label: "Domácí mazlíčci", value: "Bez zvířat" },
-      { label: "Platba", value: "Hotově na místě" },
+      { label: "Platba", value: "Převodem na fakturu" },
     ],
     cta: "Ověřit termín a cenu",
   },
   direct: {
     title: "Proč rezervovat napřímo",
-    p1: "Bydlíme v přízemí, apartmán je v patře nad námi. Vše domluvíte přímo se mnou.",
+    p1: "Bydlíme v přízemí, apartmán je v patře. Máme pouze společný vstup do domu. Vše domluvíme společně.",
     p2: "",
     points: [
       {
-        title: "Bez poplatků Bookingu",
-        text: "Rezervujete přímo u nás, bez provize zprostředkovateli.",
-      },
-      {
-        title: "Domluva přímo s majitelkou",
-        text: "Pozdější příjezd nebo dětskou postýlku vyřešíme rovnou.",
+        title: "Domluva přímo s majiteli",
+        text: "Pozdější či dřívější příjezdy řešíme i přes klíčový trezor, ve většině případů osobně.",
       },
       {
         title: "Rychlá odpověď",
         text: "Ozveme se obvykle do pár hodin.",
       },
       {
-        title: "Česky i německy",
-        text: "Domluvíme se v obou jazycích.",
+        title: "Česky, německy i anglicky",
+        text: "Domluvíme se česky, německy i anglicky.",
       },
     ],
     cta: "Rezervovat napřímo",
@@ -767,7 +761,7 @@ const en: Dictionary = {
   meta: {
     title: "Apartment in Modřice near Brno | JI APARTMENT, up to 7 guests",
     description:
-      "Apartment in Modřice near Brno for up to 7 guests from 1,800 CZK per night. Three bedrooms, two bathrooms, free parking by the house. Book direct.",
+      "Apartment in Modřice at the D1, D2 and D52 junction for up to 7 guests from 1,800 CZK per night. Three bedrooms, two bathrooms, free parking on our property. Book direct.",
     privacyTitle: "Privacy policy | JI APARTMENT",
     privacyDescription: "Personal data processing information for JI APARTMENT enquiries.",
   },
@@ -787,25 +781,23 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Apartment in Modřice near Brno for up to 7 guests",
+    title: "Apartment in Modřice at the D1, D2 and D52 junction",
     subtitle:
-      "Entire upstairs floor of a family house with free parking, from 1,800 CZK per night.",
+      "The whole attic floor of a family house with views of a quiet street and the garden.",
+    priceLine: "From 1,800 CZK per night.",
     ctaDates: "Request dates",
     ctaCall: "Call",
     ctaPhotos: "View photos",
-    bullets: [
-      "3 bedrooms, 2 bathrooms, kitchenette",
-      "No Booking.com fees",
-    ],
+    bullets: ["3 bedrooms, 2 bathrooms, kitchenette"],
     ratingBar: "9.5/10 on Booking.com",
     factsLinePrimary: "3 bedrooms, 2 bathrooms, kitchenette",
-    factsLineSecondary: "9.5/10 on Booking.com · no Booking.com fees",
+    factsLineSecondary: "9.5/10 on Booking.com",
   },
   apartment: {
     title: "What you will find in the apartment",
     subtitle: "The whole upper floor for your stay. Three bedrooms, two bathrooms and a kitchenette.",
     extras: [
-      "Free parking right by the house",
+      "Free parking for up to two cars on our property by the house. Paid blue zones nearby.",
       "High chair on site, travel cot by arrangement",
       "Free Wi-Fi",
     ],
@@ -830,36 +822,32 @@ const en: Dictionary = {
     currency: "CZK",
     pricesHeading: "Price per night",
     termsHeading: "Stay terms",
-    note: "Includes bed linen, towels and cleaning. Payment in cash on site.",
+    note: "Includes bed linen, towels and cleaning. Payment by bank transfer against invoice.",
     terms: [
       { label: "Minimum stay", value: "2 nights" },
       { label: "Check-in", value: "16:00–21:00" },
       { label: "Check-out", value: "by 11:00" },
       { label: "Pets", value: "No pets" },
-      { label: "Payment", value: "Cash on site" },
+      { label: "Payment", value: "Bank transfer against invoice" },
     ],
     cta: "Check dates & price",
   },
   direct: {
     title: "Why book direct",
-    p1: "We live downstairs, the apartment is upstairs. You arrange everything directly with me.",
+    p1: "We live on the ground floor, the apartment is upstairs. We share only the house entrance. We arrange everything together.",
     p2: "",
     points: [
       {
-        title: "No Booking.com fees",
-        text: "You book directly with us, without portal commission.",
-      },
-      {
-        title: "Direct contact with the owner",
-        text: "Late arrival or a travel cot can be arranged directly.",
+        title: "Direct contact with the owners",
+        text: "Earlier or later arrivals can be handled via a key safe, and in most cases in person.",
       },
       {
         title: "Fast reply",
         text: "We usually reply within a few hours.",
       },
       {
-        title: "Czech and German",
-        text: "We can talk in both languages.",
+        title: "Czech, German and English",
+        text: "We can talk in Czech, German and English.",
       },
     ],
     cta: "Book direct",
@@ -983,7 +971,7 @@ const de: Dictionary = {
   meta: {
     title: "Ferienwohnung Modřice bei Brünn | JI APARTMENT für bis zu 7 Gäste",
     description:
-      "Ferienwohnung in Modřice bei Brünn für bis zu 7 Gäste ab 1.800 CZK pro Nacht. Drei Schlafzimmer, zwei Bäder, kostenloser Parkplatz am Haus.",
+      "Ferienwohnung in Modřice am Kreuzungspunkt von D1, D2 und D52 für bis zu 7 Gäste ab 1.800 CZK pro Nacht. Drei Schlafzimmer, zwei Bäder, kostenloses Parken am Haus.",
     privacyTitle: "Datenschutz | JI APARTMENT",
     privacyDescription: "Informationen zum Datenschutz bei Anfragen an JI APARTMENT.",
   },
@@ -1003,25 +991,23 @@ const de: Dictionary = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Ferienwohnung in Modřice bei Brünn für bis zu 7 Gäste",
+    title: "Ferienwohnung in Modřice am Kreuzungspunkt von D1, D2 und D52",
     subtitle:
-      "Ganzes Obergeschoss im Einfamilienhaus mit kostenlosem Parkplatz, ab 1.800 CZK pro Nacht.",
+      "Das ganze Dachgeschoss eines Einfamilienhauses mit Blick auf eine ruhige Straße und den Garten.",
+    priceLine: "Ab 1.800 CZK pro Nacht.",
     ctaDates: "Termin anfragen",
     ctaCall: "Anrufen",
     ctaPhotos: "Fotos ansehen",
-    bullets: [
-      "3 Schlafzimmer, 2 Bäder, Kochnische",
-      "Ohne Booking-Gebühren",
-    ],
+    bullets: ["3 Schlafzimmer, 2 Bäder, Kochnische"],
     ratingBar: "9,5/10 auf Booking.com",
     factsLinePrimary: "3 Schlafzimmer, 2 Bäder, Kochnische",
-    factsLineSecondary: "9,5/10 auf Booking.com · ohne Booking-Gebühren",
+    factsLineSecondary: "9,5/10 auf Booking.com",
   },
   apartment: {
     title: "Was Sie in der Wohnung finden",
     subtitle: "Das ganze Obergeschoss für Sie. Drei Schlafzimmer, zwei Bäder und Kochnische.",
     extras: [
-      "Kostenloser Parkplatz direkt am Haus",
+      "Kostenloses Parken für maximal zwei Pkw direkt auf unserem Grundstück am Haus. In der Umgebung gibt es gebührenpflichtige blaue Zonen.",
       "Kinderhochstuhl vor Ort, Reisebett nach Absprache",
       "Kostenloses WLAN",
     ],
@@ -1046,36 +1032,32 @@ const de: Dictionary = {
     currency: "CZK",
     pricesHeading: "Preis pro Nacht",
     termsHeading: "Aufenthaltsbedingungen",
-    note: "Inklusive Bettwäsche, Handtücher und Reinigung. Barzahlung vor Ort.",
+    note: "Inklusive Bettwäsche, Handtücher und Reinigung. Zahlung per Überweisung auf Rechnung.",
     terms: [
       { label: "Mindestaufenthalt", value: "2 Nächte" },
       { label: "Check-in", value: "16:00–21:00" },
       { label: "Check-out", value: "bis 11:00" },
       { label: "Haustiere", value: "Keine Haustiere" },
-      { label: "Zahlung", value: "Bar vor Ort" },
+      { label: "Zahlung", value: "Per Überweisung auf Rechnung" },
     ],
     cta: "Termin und Preis prüfen",
   },
   direct: {
     title: "Warum direkt buchen",
-    p1: "Wir wohnen im Erdgeschoss, die Wohnung liegt oben. Alles klären Sie direkt mit mir.",
+    p1: "Wir wohnen im Erdgeschoss, die Wohnung liegt oben. Wir teilen nur den Hauseingang. Alles klären wir gemeinsam.",
     p2: "",
     points: [
       {
-        title: "Ohne Booking-Gebühren",
-        text: "Sie buchen direkt bei uns, ohne Portalprovision.",
-      },
-      {
-        title: "Absprache direkt mit der Gastgeberin",
-        text: "Späte Anreise oder ein Kinderbett klären wir direkt.",
+        title: "Absprache direkt mit den Gastgebern",
+        text: "Frühere oder spätere Anreisen lösen wir auch über einen Schlüsseltresor, in den meisten Fällen persönlich.",
       },
       {
         title: "Schnelle Antwort",
         text: "Wir melden uns meist innerhalb weniger Stunden.",
       },
       {
-        title: "Tschechisch und Deutsch",
-        text: "Wir sprechen uns in beiden Sprachen.",
+        title: "Tschechisch, Deutsch und Englisch",
+        text: "Wir sprechen Tschechisch, Deutsch und Englisch.",
       },
     ],
     cta: "Direkt buchen",
