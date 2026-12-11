@@ -165,32 +165,30 @@
   margin: 0;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-soft);
 }
 
 .hero h1 {
-  max-width: 14em;
+  max-width: none;
   margin: 10px 0 0;
-  font-size: clamp(2rem, 9vw, 2.5rem);
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 6.8vw, 2.35rem);
+  line-height: 1.2;
   font-weight: 700;
   color: var(--color-dark);
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .hero-sub {
-  max-width: 36em;
+  max-width: 28em;
   margin: 12px 0 0;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-mid);
-}
-
-.hero-price {
-  margin-top: 8px;
-  font-weight: 650;
-  color: var(--color-dark);
 }
 
 .hero-actions {
@@ -309,12 +307,14 @@
   }
 
   .hero-copy {
-    width: 46%;
+    width: min(58%, 38rem);
   }
 
   .hero h1 {
-    font-size: clamp(2.25rem, 4.4vw, 3.625rem);
-    line-height: 1.12;
+    max-width: 18em;
+    font-size: clamp(2.15rem, 2.7vw, 2.65rem);
+    line-height: 1.18;
+    white-space: pre-line;
   }
 
   .hero-kicker {
@@ -322,9 +322,9 @@
   }
 
   .hero-sub {
-    max-width: 480px;
-    margin-top: 18px;
-    font-size: clamp(0.95rem, 1.6vw, 1.125rem);
+    max-width: 30em;
+    margin-top: 16px;
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
     color: var(--color-ink);
   }
 

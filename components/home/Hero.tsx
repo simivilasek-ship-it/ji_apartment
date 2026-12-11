@@ -7,7 +7,7 @@ import { sectionHref, type Locale } from "@/lib/site";
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   const photo = getPhotoByFile("04-exterier-vchod.jpg", locale);
-  const facts = [...t.hero.bullets, t.hero.ratingBar];
+  const facts = [...t.hero.bullets, t.hero.ratingBar, t.hero.priceLine];
 
   return (
     <section id="uvod" className="hero" aria-labelledby="hero-heading">
@@ -29,7 +29,6 @@ export function Hero({ locale }: { locale: Locale }) {
           <p className="hero-kicker">{t.hero.eyebrow}</p>
           <h1 id="hero-heading">{t.hero.title}</h1>
           <p className="hero-sub">{t.hero.subtitle}</p>
-          <p className="hero-sub hero-price">{t.hero.priceLine}</p>
 
           <div className="hero-actions">
             <Link href={sectionHref(locale, "kontakt")} className="hero-btn hero-btn-solid">

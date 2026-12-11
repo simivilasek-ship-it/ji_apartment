@@ -569,10 +569,10 @@ const cs = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Apartmán v Modřicích na rozcestí křižovatek D1, D2 a D52",
+    title: "Apartmán v Modřicích\nu křižovatky D1, D2 a D52",
     subtitle:
       "Celé podkrovní patro rodinného domu s výhledem do klidné ulice i zahrady.",
-    priceLine: "Od 1 800 Kč za noc.",
+    priceLine: "Od 1 800 Kč za noc",
     ctaDates: "Poptat termín",
     ctaCall: "Zavolat",
     ctaPhotos: "Prohlédnout fotky",
@@ -781,10 +781,10 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Apartment in Modřice at the D1, D2 and D52 junction",
+    title: "Apartment in Modřice\nat the D1, D2 and D52 junction",
     subtitle:
       "The whole attic floor of a family house with views of a quiet street and the garden.",
-    priceLine: "From 1,800 CZK per night.",
+    priceLine: "From 1,800 CZK per night",
     ctaDates: "Request dates",
     ctaCall: "Call",
     ctaPhotos: "View photos",
@@ -991,10 +991,10 @@ const de: Dictionary = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Ferienwohnung in Modřice am Kreuzungspunkt von D1, D2 und D52",
+    title: "Ferienwohnung in Modřice\nam Knoten D1, D2 und D52",
     subtitle:
       "Das ganze Dachgeschoss eines Einfamilienhauses mit Blick auf eine ruhige Straße und den Garten.",
-    priceLine: "Ab 1.800 CZK pro Nacht.",
+    priceLine: "Ab 1.800 CZK pro Nacht",
     ctaDates: "Termin anfragen",
     ctaCall: "Anrufen",
     ctaPhotos: "Fotos ansehen",

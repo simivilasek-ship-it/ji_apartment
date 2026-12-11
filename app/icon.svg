@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="30" fill="#8b5e3c"/>
-  <text x="32" y="40.5" text-anchor="middle" font-family="Montserrat, Arial, Helvetica, sans-serif" font-weight="700" font-size="26" fill="#f5efe8" letter-spacing="0.5">JI</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#6f584c"/>
+  <!-- Brand JI monogram only — scaled for tab readability -->
+  <g transform="translate(-23.3 -48) scale(0.28)" fill="#f5f2ef">
+    <path d="M189.135 218.73H212.398V332.336C212.398 369.934 193.193 389.139 162.086 389.139C145.045 389.139 130.979 382.377 120.43 371.016L135.307 355.057C142.881 362.902 151.807 366.418 162.086 366.418C180.479 366.418 189.135 354.787 189.135 332.336V218.73Z"/>
+    <path d="M251.889 218.73H275.152V389.139H251.889V218.73Z"/>
+  </g>
 </svg>
