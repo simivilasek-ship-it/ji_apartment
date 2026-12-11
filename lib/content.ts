@@ -6,7 +6,7 @@ export type L = Record<Locale, string>;
 /* ---------------------------------------------------------------------------
  *  Kontakty a zakladni udaje
  * ------------------------------------------------------------------------- */
-export const OPERATOR_NAME = "Ivana Skalníková";
+export const OPERATOR_NAME = "Jan Skalník";
 export const OWNERS_LABEL = "Rodina Skalníkova";
 
 export const PHONE_LABEL = "+420 737 423 496";
@@ -20,14 +20,20 @@ export const EMAIL_HREF = "mailto:skaalnik@gmail.com";
 
 export const WHATSAPP_NUMBER = "420737423496";
 
-// TODO doplnit ICO od majitelky (pokud ho bude chtit zverejnit)
-export const COMPANY_ICO = "";
+export const COMPANY_ICO = "70493286";
 
+/** Adresa apartmánu (příjezd hostů). */
 export const ADDRESS_STREET = "Střední 801";
 export const ADDRESS_ZIP = "664 42";
 export const ADDRESS_CITY = "Modřice";
 export const ADDRESS_FULL = `${ADDRESS_STREET}, ${ADDRESS_ZIP} ${ADDRESS_CITY}`;
 export const GEO = { lat: 49.125658, lng: 16.618033 };
+
+/** Sídlo provozovatele (právní / GDPR). */
+export const OPERATOR_STREET = "Sokolská 736";
+export const OPERATOR_ZIP = "664 42";
+export const OPERATOR_CITY = "Modřice";
+export const OPERATOR_ADDRESS_FULL = `${OPERATOR_STREET}, ${OPERATOR_ZIP} ${OPERATOR_CITY}`;
 
 export const BOOKING_URL =
   "https://www.booking.com/hotel/cz/j-amp-i-apartment-crossroads-d1-d2-d52.cs.html";
@@ -485,9 +491,9 @@ export const faqItems: { q: L; a: L }[] = [
       de: "Ist die Wohnung für Kinder geeignet?",
     },
     a: {
-      cs: "Ano. Jsou tu tři ložnice, jídelní židlička a postýlku domluvíme předem.",
-      en: "Yes. There are three bedrooms, a high chair, and a cot by arrangement.",
-      de: "Ja. Es gibt drei Schlafzimmer, einen Hochstuhl und ein Reisebett nach Absprache.",
+      cs: "Ano, jsou tu tři ložnice. Vybavení pro děti (židlička, postýlka) na místě nemáme.",
+      en: "Yes, there are three bedrooms. We do not provide children’s equipment (high chair, cot).",
+      de: "Ja, es gibt drei Schlafzimmer. Kinderausstattung (Hochstuhl, Reisebett) haben wir nicht vor Ort.",
     },
   },
   {
@@ -586,7 +592,6 @@ const cs = {
     subtitle: "Horní patro domu pro vás. Tři ložnice, dvě koupelny a kuchyňka.",
     extras: [
       "Parkování zdarma pro maximálně dvě osobní auta přímo na našem pozemku u domu. V okolí jsou placené modré zóny.",
-      "Dětská židlička na místě, postýlku domluvíme předem",
       "Wi-Fi zdarma",
     ],
   },
@@ -686,7 +691,7 @@ const cs = {
     guestsUnit: (n: number) => (n === 1 ? "1 osoba" : n < 5 ? `${n} osoby` : `${n} osob`),
     message: "Poznámka",
     messageOptional: "(nepovinná)",
-    messagePlaceholder: "Čas příjezdu, děti, přání...",
+    messagePlaceholder: "Čas příjezdu, počet osob, přání...",
     gdprPrefix: "Souhlasím se",
     gdprLink: "zpracováním osobních údajů",
     submit: "Odeslat poptávku",
@@ -724,7 +729,7 @@ const cs = {
     eyebrow: "Ochrana údajů",
     title: "Ochrana osobních údajů",
     backHome: "Zpět na úvod",
-    controllerIntro: `Správcem osobních údajů je ${OPERATOR_NAME}, ${ADDRESS_FULL}. Kontaktovat nás můžete na`,
+    controllerIntro: `Správcem osobních údajů je ${OPERATOR_NAME}, ${OPERATOR_ADDRESS_FULL}, IČO ${COMPANY_ICO}. Kontaktovat nás můžete na`,
     sections: [
       {
         h: "Jaké údaje zpracováváme a proč",
@@ -798,7 +803,6 @@ const en: Dictionary = {
     subtitle: "The whole upper floor for your stay. Three bedrooms, two bathrooms and a kitchenette.",
     extras: [
       "Free parking for up to two cars on our property by the house. Paid blue zones nearby.",
-      "High chair on site, travel cot by arrangement",
       "Free Wi-Fi",
     ],
   },
@@ -898,7 +902,7 @@ const en: Dictionary = {
     guestsUnit: (n: number) => (n === 1 ? "1 guest" : `${n} guests`),
     message: "Note",
     messageOptional: "(optional)",
-    messagePlaceholder: "Arrival time, children, requests...",
+    messagePlaceholder: "Arrival time, guest count, requests...",
     gdprPrefix: "I agree to the",
     gdprLink: "privacy policy",
     submit: "Send enquiry",
@@ -936,7 +940,7 @@ const en: Dictionary = {
     eyebrow: "Privacy",
     title: "Privacy policy",
     backHome: "Back to home",
-    controllerIntro: `The data controller is ${OPERATOR_NAME}, ${ADDRESS_FULL}. Contact us at`,
+    controllerIntro: `The data controller is ${OPERATOR_NAME}, ${OPERATOR_ADDRESS_FULL}, company ID ${COMPANY_ICO}. Contact us at`,
     sections: [
       {
         h: "What data we process and why",
@@ -1008,7 +1012,6 @@ const de: Dictionary = {
     subtitle: "Das ganze Obergeschoss für Sie. Drei Schlafzimmer, zwei Bäder und Kochnische.",
     extras: [
       "Kostenloses Parken für maximal zwei Pkw direkt auf unserem Grundstück am Haus. In der Umgebung gibt es gebührenpflichtige blaue Zonen.",
-      "Kinderhochstuhl vor Ort, Reisebett nach Absprache",
       "Kostenloses WLAN",
     ],
   },
@@ -1108,7 +1111,7 @@ const de: Dictionary = {
     guestsUnit: (n: number) => (n === 1 ? "1 Person" : `${n} Personen`),
     message: "Notiz",
     messageOptional: "(optional)",
-    messagePlaceholder: "Ankunftszeit, Kinder, Wünsche...",
+    messagePlaceholder: "Ankunftszeit, Personenzahl, Wünsche...",
     gdprPrefix: "Ich stimme der",
     gdprLink: "Datenschutzerklärung",
     submit: "Anfrage senden",
@@ -1136,7 +1139,7 @@ const de: Dictionary = {
   },
   footer: {
     description: "Wohnung im Obergeschoss eines Einfamilienhauses in Modřice bei Brünn für bis zu 7 Gäste.",
-    operator: "Betreiberin",
+    operator: "Betreiber",
     privacy: "Datenschutz",
     booking: "Booking.com",
     rights: "Alle Rechte vorbehalten.",
@@ -1146,7 +1149,7 @@ const de: Dictionary = {
     eyebrow: "Datenschutz",
     title: "Datenschutzerklärung",
     backHome: "Zur Startseite",
-    controllerIntro: `Verantwortlich ist ${OPERATOR_NAME}, ${ADDRESS_FULL}. Kontakt über`,
+    controllerIntro: `Verantwortlich ist ${OPERATOR_NAME}, ${OPERATOR_ADDRESS_FULL}, IČO ${COMPANY_ICO}. Kontakt über`,
     sections: [
       {
         h: "Welche Daten und wozu",
@@ -1224,7 +1227,7 @@ export function buildSiteJsonLd(locale: Locale) {
         logo: `${SITE_URL}/logo.png`,
         priceRange: "1800–2800 CZK",
         currenciesAccepted: "CZK",
-        paymentAccepted: "Cash",
+        paymentAccepted: "Invoice",
         checkinTime: "16:00",
         checkoutTime: "11:00",
         petsAllowed: PETS_ALLOWED,

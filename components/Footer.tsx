@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
-  ADDRESS_FULL,
   BOOKING_URL,
   COMPANY_ICO,
   EMAIL,
   EMAIL_HREF,
   getDict,
+  OPERATOR_ADDRESS_FULL,
   OPERATOR_NAME,
   PHONE_HREF,
   PHONE_LABEL,
@@ -41,15 +41,10 @@ export function Footer({ locale }: { locale: Locale }) {
               {t.footer.description}
               <br />
               {t.footer.operator}: {OPERATOR_NAME}
-              {/* TODO zobrazit ICO az ho majitelka potvrdi */}
-              {COMPANY_ICO ? (
-                <>
-                  <br />
-                  IČO: {COMPANY_ICO}
-                </>
-              ) : null}
               <br />
-              {ADDRESS_FULL}
+              {OPERATOR_ADDRESS_FULL}
+              <br />
+              IČO: {COMPANY_ICO}
             </p>
           </div>
 
