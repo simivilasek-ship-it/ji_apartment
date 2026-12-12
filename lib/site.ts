@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://ubytovani-v-modricich.cz";
+export const SITE_URL = "https://ji-apartman.cz";
 export const SITE_NAME = "JI APARTMENT";
 export const SITE_OG_IMAGE = "/photos/04-exterier-vchod.jpg";
 
