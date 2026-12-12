@@ -11,7 +11,7 @@ export function BrandLogo({
   size = "md",
 }: BrandLogoProps) {
   const sizeClass = size === "sm" ? "text-[18px]" : "text-[18px] sm:text-[20px]";
-  const colorClass = light ? "text-bg" : "text-dark";
+  const colorClass = light ? "text-white" : "text-dark";
 
   return (
     <span

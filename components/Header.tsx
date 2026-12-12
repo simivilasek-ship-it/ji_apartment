@@ -17,6 +17,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
   const t = getDict(locale);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const links: { href: string; id: string; label: string }[] = [
     { href: sectionHref(locale, "apartman"), id: "apartman", label: t.nav.apartment },
     { href: sectionHref(locale, "galerie"), id: "galerie", label: t.nav.gallery },
@@ -27,9 +28,13 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
     { href: sectionHref(locale, "kontakt"), id: "kontakt", label: t.nav.contact },
   ];
 
+  const solid = page !== "home" || scrolled || open;
+  const light = !solid;
+
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY || document.documentElement.scrollTop;
+      setScrolled(page === "home" ? y > 24 : true);
       let id = "";
       document.querySelectorAll("section[id]").forEach((section) => {
         const el = section as HTMLElement;
@@ -44,10 +49,16 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [page]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[1000] h-[var(--nav-h)] border-b-0 bg-[rgba(241,240,238,0.97)] backdrop-blur-[16px]">
+    <header
+      className={`site-header fixed inset-x-0 top-0 z-[1000] h-[var(--nav-h)] border-0 transition-[background-color,backdrop-filter,box-shadow] duration-300 ease-out ${
+        light
+          ? "site-header--light bg-transparent shadow-none backdrop-blur-0"
+          : "bg-white/90 shadow-[0_8px_24px_rgba(37,35,33,0.08)] backdrop-blur-md"
+      }`}
+    >
       <nav className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-6">
         <Link
           href={routes.home[locale]}
@@ -55,7 +66,11 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
           onClick={() => setOpen(false)}
           aria-label="JI APARTMENT"
         >
-          <BrandLogo priority />
+          <BrandLogo
+            priority
+            light={light}
+            className={light ? "drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]" : ""}
+          />
         </Link>
 
         <ul className={`nav-menu flex list-none items-center gap-0.5 ${open ? "is-open" : ""}`}>
@@ -64,8 +79,14 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`rounded-lg px-2.5 py-2 text-sm font-medium no-underline transition duration-200 hover:bg-[rgba(37,35,33,0.06)] hover:text-dark xl:px-3 ${
-                  current === link.id ? "text-dark" : "text-mid"
+                className={`rounded-lg px-2.5 py-2 text-sm font-medium no-underline transition duration-200 xl:px-3 ${
+                  light
+                    ? current === link.id
+                      ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]"
+                      : "text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)] hover:bg-white/10 hover:text-white"
+                    : current === link.id
+                      ? "text-dark hover:bg-[rgba(37,35,33,0.06)]"
+                      : "text-mid hover:bg-[rgba(37,35,33,0.06)] hover:text-dark"
                 }`}
               >
                 {link.label}
@@ -88,7 +109,11 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
                   onClick={() => setOpen(false)}
                   aria-current={l === locale ? "page" : undefined}
                   className={`rounded-md px-2 py-1 text-xs font-semibold no-underline transition ${
-                    l === locale ? "bg-accent text-white" : "text-mid hover:text-dark"
+                    l === locale
+                      ? "bg-accent text-white"
+                      : light
+                        ? "text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)] hover:text-white"
+                        : "text-mid hover:text-dark"
                   }`}
                 >
                   {localeLabels[l].short}
@@ -124,13 +149,16 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
           </a>
           <button
             type="button"
-            className={`menu-toggle -mr-2 flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] border-0 bg-transparent p-0 ${open ? "is-open" : ""}`}
+            className={`menu-toggle -mr-2 flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] border-0 bg-transparent p-0 ${open ? "is-open" : ""} ${light ? "menu-toggle--light" : ""}`}
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
             {[0, 1, 2].map((i) => (
-              <span key={i} className="block h-0.5 w-6 rounded-sm bg-dark transition-colors duration-300" />
+              <span
+                key={i}
+                className={`block h-0.5 w-6 rounded-sm transition-colors duration-300 ${light ? "bg-[#f5f2ef]" : "bg-dark"}`}
+              />
             ))}
           </button>
         </div>

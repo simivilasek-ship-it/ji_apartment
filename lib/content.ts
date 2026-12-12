@@ -184,9 +184,9 @@ const rawPhotos: RawPhoto[] = [
   {
     file: "02-kuchynsky-kout-chodba.jpg",
     alt: {
-      cs: "Kuchyňský kout s lednicí a mikrovlnnou troubou v chodbě",
-      en: "Kitchenette with fridge and microwave in the hallway",
-      de: "Kochnische mit Kühlschrank und Mikrowelle im Flur",
+      cs: "Kuchyňský kout s lednicí, mikrovlnkou a kávovarem v chodbě",
+      en: "Kitchenette with fridge, microwave and coffee maker in the hallway",
+      de: "Kochnische mit Kühlschrank, Mikrowelle und Kaffeemaschine im Flur",
     },
   },
   {
@@ -208,9 +208,9 @@ const rawPhotos: RawPhoto[] = [
   {
     file: "15-loznice-b-sezeni.jpg",
     alt: {
-      cs: "Posezení u okna ve druhé ložnici apartmánu",
-      en: "Seating corner by the window in the second bedroom",
-      de: "Sitzecke am Fenster im zweiten Schlafzimmer",
+      cs: "Posezení v ložnici s vlastní koupelnou",
+      en: "Seating area in the bedroom with private bathroom",
+      de: "Sitzecke im Schlafzimmer mit eigenem Bad",
     },
   },
   {
@@ -232,9 +232,9 @@ const rawPhotos: RawPhoto[] = [
   {
     file: "13-koupelna-rucniky.jpg",
     alt: {
-      cs: "Umyvadlo se zrcadlem a čistými ručníky v koupelně",
-      en: "Bathroom sink with mirror and clean towels",
-      de: "Waschbecken mit Spiegel und frischen Handtüchern",
+      cs: "Sprchový kout a umyvadlo v podkrovní koupelně",
+      en: "Shower cabin and sink in the attic bathroom",
+      de: "Duschkabine und Waschbecken im Dachgeschoss-Bad",
     },
   },
   {
@@ -575,7 +575,7 @@ const cs = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Apartmán v Modřicích\nu křižovatky D1, D2 a D52",
+    title: "Apartmán v Modřicích\nu křižovatky D1, D2 a D52",
     subtitle:
       "Celé podkrovní patro rodinného domu s výhledem do klidné ulice i zahrady.",
     priceLine: "Od 1 800 Kč za noc",
@@ -786,7 +786,7 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Apartment in Modřice\nat the D1, D2 and D52 junction",
+    title: "Apartment in Modřice\nat the D1, D2 and D52 junction",
     subtitle:
       "The whole attic floor of a family house with views of a quiet street and the garden.",
     priceLine: "From 1,800 CZK per night",
@@ -995,7 +995,7 @@ const de: Dictionary = {
   },
   hero: {
     eyebrow: "Střední 801, Modřice",
-    title: "Ferienwohnung in Modřice\nam Knoten D1, D2 und D52",
+    title: "Ferienwohnung in Modřice\nam Knoten D1, D2 und D52",
     subtitle:
       "Das ganze Dachgeschoss eines Einfamilienhauses mit Blick auf eine ruhige Straße und den Garten.",
     priceLine: "Ab 1.800 CZK pro Nacht",

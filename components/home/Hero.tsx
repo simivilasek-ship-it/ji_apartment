@@ -6,27 +6,37 @@ import { sectionHref, type Locale } from "@/lib/site";
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const photo = getPhotoByFile("04-exterier-vchod.jpg", locale);
+  const photoDesktop = getPhotoByFile("04-exterier-vchod.jpg", locale);
+  const photoMobile = getPhotoByFile("04-exterier-vchod-mobile.jpg", locale);
   const facts = [...t.hero.bullets, t.hero.ratingBar, t.hero.priceLine];
 
   return (
     <section id="uvod" className="hero" aria-labelledby="hero-heading">
-      <div className="hero-media">
+      <div className="hero-media" aria-hidden="true">
         <Image
-          src={withBase(photo.src)}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
+          src={withBase(photoMobile.src)}
+          alt=""
+          width={photoMobile.width}
+          height={photoMobile.height}
           preload
           fetchPriority="high"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="hero-photo"
+          sizes="100vw"
+          className="hero-photo hero-photo--mobile"
+        />
+        <Image
+          src={withBase(photoDesktop.src)}
+          alt=""
+          width={photoDesktop.width}
+          height={photoDesktop.height}
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="hero-photo hero-photo--desktop"
         />
       </div>
 
       <div className="hero-shell">
         <div className="hero-copy">
-          <p className="hero-kicker">{t.hero.eyebrow}</p>
           <h1 id="hero-heading">{t.hero.title}</h1>
           <p className="hero-sub">{t.hero.subtitle}</p>
 
@@ -43,7 +53,7 @@ export function Hero({ locale }: { locale: Locale }) {
             </a>
           </div>
 
-          <ul className="hero-facts" aria-label={t.hero.eyebrow}>
+          <ul className="hero-facts">
             {facts.map((item) => (
               <li key={item}>
                 <span className="hero-tick" aria-hidden="true">
