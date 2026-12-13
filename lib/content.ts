@@ -9,11 +9,11 @@ export type L = Record<Locale, string>;
 export const OPERATOR_NAME = "Jan Skalník";
 export const OWNERS_LABEL = "Rodina Skalníkova";
 
-export const PHONE_LABEL = "+420 737 423 496";
-export const PHONE_HREF = "tel:+420737423496";
+export const PHONE_LABEL = "+420 775 191 239";
+export const PHONE_HREF = "tel:+420775191239";
 
-export const PHONE_SECONDARY_LABEL = "+420 775 191 239";
-export const PHONE_SECONDARY_HREF = "tel:+420775191239";
+export const PHONE_SECONDARY_LABEL = "+420 737 423 496";
+export const PHONE_SECONDARY_HREF = "tel:+420737423496";
 
 export const EMAIL = "skaalnik@gmail.com";
 export const EMAIL_HREF = "mailto:skaalnik@gmail.com";
@@ -73,7 +73,7 @@ export const ctaPrimary =
 export const ctaAccentOutline =
   "box-border inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border-2 border-accent bg-transparent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-accent no-underline transition duration-200 hover:bg-accent hover:text-white max-md:w-full";
 /* ---------------------------------------------------------------------------
- *  Fotografie (vsech 21 fotek z public/photos, prvni 9 v mrizce galerie)
+ *  Fotografie (galerie + images/, prvni 9 v mrizce)
  * ------------------------------------------------------------------------- */
 export type GalleryImage = {
   src: string;
@@ -82,9 +82,18 @@ export type GalleryImage = {
   height: number;
 };
 
-type RawPhoto = { file: string; alt: L };
+type RawPhoto = { file: string; alt: L; src?: string };
 
 const rawPhotos: RawPhoto[] = [
+  {
+    file: "hala-podkrovi.webp",
+    src: "/images/hala-podkrovi.webp",
+    alt: {
+      cs: "Vstupní hala v podkroví",
+      en: "Attic entrance hall",
+      de: "Eingangshalle im Dachgeschoss",
+    },
+  },
   {
     file: "07-obyvak.jpg",
     alt: {
@@ -259,7 +268,7 @@ export const FEATURED_GALLERY_COUNT = 9;
 
 export function getGalleryImages(locale: Locale): GalleryImage[] {
   return rawPhotos.map((item) => {
-    const src = `/photos/${item.file}`;
+    const src = item.src ?? `/photos/${item.file}`;
     const { width, height } = imageSize(src);
     return {
       src,
@@ -271,8 +280,8 @@ export function getGalleryImages(locale: Locale): GalleryImage[] {
 }
 
 export function getPhotoByFile(file: string, locale: Locale): GalleryImage {
-  const found = rawPhotos.find((p) => p.file === file);
-  const src = `/photos/${file}`;
+  const found = rawPhotos.find((p) => p.file === file || p.src === file || p.src === `/images/${file}`);
+  const src = found?.src ?? `/photos/${file}`;
   const { width, height } = imageSize(src);
   return {
     src,
@@ -292,6 +301,21 @@ export const apartmentCards: {
   text: L;
   cta: L;
 }[] = [
+  {
+    id: "hala",
+    photo: "hala-podkrovi.webp",
+    name: {
+      cs: "Vstupní hala v podkroví",
+      en: "Attic entrance hall",
+      de: "Eingangshalle im Dachgeschoss",
+    },
+    text: {
+      cs: "Do patra sejdete po schodech. Vstupní hala spojuje ložnice, koupelny a kuchyňku.",
+      en: "You reach the floor by stairs. The entrance hall connects the bedrooms, bathrooms and kitchenette.",
+      de: "Ins Obergeschoss gelangen Sie über die Treppe. Die Eingangshalle verbindet Schlafzimmer, Bäder und Kochnische.",
+    },
+    cta: { cs: "Fotky →", en: "Photos →", de: "Fotos →" },
+  },
   {
     id: "loznice",
     photo: "01-loznice-2-luzka.jpg",
@@ -555,7 +579,7 @@ const cs = {
   meta: {
     title: "Apartmán Modřice u Brna | JI APARTMENT, ubytování až pro 7 osob",
     description:
-      "Apartmán v Modřicích na rozcestí D1, D2 a D52 až pro 7 osob od 1 800 Kč za noc. Tři ložnice, dvě koupelny, parkování zdarma u domu. Rezervace napřímo.",
+      "Apartmán v Modřicích na rozcestí D1, D2 a D52 až pro 7 osob od 1 800 Kč za noc. Firemní ubytování od 750 Kč za osobu a noc při pobytu od 7 nocí (4–7 osob). Tři ložnice, dvě koupelny, parkování zdarma u domu.",
     privacyTitle: "Ochrana osobních údajů | JI APARTMENT",
     privacyDescription: "Informace o zpracování osobních údajů pro poptávku ubytování JI APARTMENT.",
   },
@@ -598,7 +622,7 @@ const cs = {
   gallery: {
     title: "Fotografie",
     subtitle: "Kliknutím na fotku otevřete prohlížeč se všemi snímky.",
-    showAll: "Zobrazit všech 21 fotek",
+    showAll: "Zobrazit všech 22 fotek",
     close: "Zavřít",
     prev: "Předchozí fotografie",
     next: "Další fotografie",
@@ -624,6 +648,9 @@ const cs = {
       { label: "Platba", value: "Převodem na fakturu" },
     ],
     cta: "Ověřit termín a cenu",
+    corporateTitle: "Firemní ubytování",
+    corporateText:
+      "Od 750 Kč za osobu a noc při pobytu od 7 nocí a obsazení 4–7 osobami. Přesná cena se řeší individuálně.",
   },
   direct: {
     title: "Proč rezervovat napřímo",
@@ -673,8 +700,8 @@ const cs = {
     eyebrow: "Kontakt",
     title: "Poptávka termínu",
     subtitle: "Zavolejte, napište na WhatsApp nebo pošlete krátkou poptávku.",
-    phonePrimary: "Telefon",
-    phoneSecondary: "Druhý telefon",
+    phonePrimary: "Telefon (Jan Skalník)",
+    phoneSecondary: "Telefon (Iva)",
     whatsapp: "WhatsApp",
     whatsappCta: "Napsat na WhatsApp",
     email: "E-mail",
@@ -766,7 +793,7 @@ const en: Dictionary = {
   meta: {
     title: "Apartment in Modřice near Brno | JI APARTMENT, up to 7 guests",
     description:
-      "Apartment in Modřice at the D1, D2 and D52 junction for up to 7 guests from 1,800 CZK per night. Three bedrooms, two bathrooms, free parking on our property. Book direct.",
+      "Apartment in Modřice at the D1, D2 and D52 junction for up to 7 guests from 1,800 CZK per night. Corporate stays from 750 CZK per person per night for 7+ nights (4–7 guests). Three bedrooms, two bathrooms, free parking on our property.",
     privacyTitle: "Privacy policy | JI APARTMENT",
     privacyDescription: "Personal data processing information for JI APARTMENT enquiries.",
   },
@@ -809,7 +836,7 @@ const en: Dictionary = {
   gallery: {
     title: "Photos",
     subtitle: "Click any photo to open the full gallery.",
-    showAll: "Show all 21 photos",
+    showAll: "Show all 22 photos",
     close: "Close",
     prev: "Previous photo",
     next: "Next photo",
@@ -835,6 +862,9 @@ const en: Dictionary = {
       { label: "Payment", value: "Bank transfer against invoice" },
     ],
     cta: "Check dates & price",
+    corporateTitle: "Corporate stays",
+    corporateText:
+      "From 750 CZK per person per night for stays of 7 nights or more with 4–7 guests. The final price is agreed individually.",
   },
   direct: {
     title: "Why book direct",
@@ -884,8 +914,8 @@ const en: Dictionary = {
     eyebrow: "Contact",
     title: "Request dates",
     subtitle: "Call us, message on WhatsApp or send a short enquiry.",
-    phonePrimary: "Phone",
-    phoneSecondary: "Second phone",
+    phonePrimary: "Phone (Jan Skalník)",
+    phoneSecondary: "Phone (Iva)",
     whatsapp: "WhatsApp",
     whatsappCta: "Message on WhatsApp",
     email: "E-mail",
@@ -975,7 +1005,7 @@ const de: Dictionary = {
   meta: {
     title: "Ferienwohnung Modřice bei Brünn | JI APARTMENT für bis zu 7 Gäste",
     description:
-      "Ferienwohnung in Modřice am Kreuzungspunkt von D1, D2 und D52 für bis zu 7 Gäste ab 1.800 CZK pro Nacht. Drei Schlafzimmer, zwei Bäder, kostenloses Parken am Haus.",
+      "Ferienwohnung in Modřice am Kreuzungspunkt von D1, D2 und D52 für bis zu 7 Gäste ab 1.800 CZK pro Nacht. Firmenunterkunft ab 750 CZK pro Person und Nacht ab 7 Nächten (4–7 Personen). Drei Schlafzimmer, zwei Bäder, kostenloses Parken am Haus.",
     privacyTitle: "Datenschutz | JI APARTMENT",
     privacyDescription: "Informationen zum Datenschutz bei Anfragen an JI APARTMENT.",
   },
@@ -1018,7 +1048,7 @@ const de: Dictionary = {
   gallery: {
     title: "Fotos",
     subtitle: "Klicken Sie auf ein Foto für die gesamte Galerie.",
-    showAll: "Alle 21 Fotos ansehen",
+    showAll: "Alle 22 Fotos ansehen",
     close: "Schließen",
     prev: "Vorheriges Foto",
     next: "Nächstes Foto",
@@ -1044,6 +1074,9 @@ const de: Dictionary = {
       { label: "Zahlung", value: "Per Überweisung auf Rechnung" },
     ],
     cta: "Termin und Preis prüfen",
+    corporateTitle: "Firmenunterkunft",
+    corporateText:
+      "Ab 750 CZK pro Person und Nacht bei Aufenthalt ab 7 Nächten und Belegung mit 4–7 Personen. Der genaue Preis wird individuell vereinbart.",
   },
   direct: {
     title: "Warum direkt buchen",
@@ -1093,8 +1126,8 @@ const de: Dictionary = {
     eyebrow: "Kontakt",
     title: "Terminanfrage",
     subtitle: "Rufen Sie an, schreiben Sie per WhatsApp oder senden Sie eine kurze Anfrage.",
-    phonePrimary: "Telefon",
-    phoneSecondary: "Zweites Telefon",
+    phonePrimary: "Telefon (Jan Skalník)",
+    phoneSecondary: "Telefon (Iva)",
     whatsapp: "WhatsApp",
     whatsappCta: "Per WhatsApp schreiben",
     email: "E-Mail",

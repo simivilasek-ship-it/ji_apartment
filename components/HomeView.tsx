@@ -1,6 +1,6 @@
+import { FabCall } from "@/components/FabCall";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
 import { Faq } from "@/components/home/Faq";
@@ -26,7 +26,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         }}
       />
       <Header locale={locale} page="home" />
-      <main className="pb-[72px] lg:pb-0">
+      <main>
         <Hero locale={locale} />
         <Services locale={locale} />
         <Portfolio locale={locale} />
@@ -39,7 +39,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <Contact locale={locale} />
       </main>
       <Footer locale={locale} />
-      <MobileStickyBar locale={locale} />
+      <FabCall locale={locale} />
     </>
   );
 }

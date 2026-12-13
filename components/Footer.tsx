@@ -69,7 +69,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </a>
             <a
               href={PHONE_SECONDARY_HREF}
-              className="py-1 text-sm text-white/65 no-underline transition-colors duration-200 hover:text-accent-warm sm:py-0"
+              className="py-1 text-xs text-white/55 no-underline transition-colors duration-200 hover:text-accent-warm sm:py-0"
             >
               {PHONE_SECONDARY_LABEL}
             </a>

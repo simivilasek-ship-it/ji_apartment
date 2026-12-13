@@ -78,7 +78,7 @@ export function Contact({ locale }: { locale: Locale }) {
               <ContactLine label={t.contact.phoneSecondary}>
                 <a
                   href={PHONE_SECONDARY_HREF}
-                  className="text-dark no-underline transition hover:text-accent"
+                  className="text-[15px] font-medium text-mid no-underline transition hover:text-accent"
                 >
                   {PHONE_SECONDARY_LABEL}
                 </a>

@@ -67,7 +67,7 @@ export function Services({ locale }: { locale: Locale }) {
                     <Link
                       href={galleryHref}
                       className="apartment-coverflow-card"
-                      aria-label={`${card.name[locale]} — ${card.cta[locale]}`}
+                      aria-label={`${card.name[locale]} - ${card.cta[locale]}`}
                       tabIndex={-1}
                     >
                       <div className="apartment-coverflow-photo">

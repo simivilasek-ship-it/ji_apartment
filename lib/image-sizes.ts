@@ -1,5 +1,6 @@
 /** Skutecne rozmery obrazku v public/ (px). */
 export const imageSizes: Record<string, { width: number; height: number }> = {
+  "/images/hala-podkrovi.webp": { width: 2000, height: 2667 },
   "/photos/01-loznice-2-luzka.jpg": { width: 1500, height: 2000 },
   "/photos/02-kuchynsky-kout-chodba.jpg": { width: 870, height: 1024 },
   "/photos/03-exterier.jpg": { width: 1024, height: 682 },

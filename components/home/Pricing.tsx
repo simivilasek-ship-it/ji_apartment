@@ -20,7 +20,7 @@ export function Pricing({ locale }: { locale: Locale }) {
         <Reveal className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           {/* Cenik */}
           <div className="rounded-[14px] border border-line bg-card px-6 py-7 shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:px-8 sm:py-8">
-            <h3 className="mb-4 text-lg font-bold text-dark">{t.pricing.pricesHeading}</h3>
+            <h3 className="mb-4 text-lg font-semibold text-dark">{t.pricing.pricesHeading}</h3>
             <div className="divide-y divide-line">
               {pricingRows.map((row) => (
                 <div
@@ -49,7 +49,7 @@ export function Pricing({ locale }: { locale: Locale }) {
 
           {/* Podminky pobytu */}
           <div className="rounded-[14px] border border-line bg-card px-6 py-7 shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:px-8 sm:py-8">
-            <h3 className="mb-4 text-lg font-bold text-dark">{t.pricing.termsHeading}</h3>
+            <h3 className="mb-4 text-lg font-semibold text-dark">{t.pricing.termsHeading}</h3>
             <dl className="divide-y divide-line">
               {t.pricing.terms.map((item) => (
                 <div
@@ -62,6 +62,11 @@ export function Pricing({ locale }: { locale: Locale }) {
               ))}
             </dl>
           </div>
+        </Reveal>
+
+        <Reveal className="mt-7 rounded-[14px] border border-line bg-card px-6 py-7 shadow-[0_2px_8px_rgba(37,35,33,0.07)] sm:mt-10 sm:px-8 sm:py-8">
+          <h3 className="mb-3 text-lg font-semibold text-dark">{t.pricing.corporateTitle}</h3>
+          <p className="m-0 max-w-[60ch] text-[15px] leading-[1.7] text-mid">{t.pricing.corporateText}</p>
         </Reveal>
       </div>
     </section>

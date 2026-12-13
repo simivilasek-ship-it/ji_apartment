@@ -1,14 +1,12 @@
-import { Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/site";
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-500.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow/latin-ext-400.css";
+import "@fontsource/barlow/latin-ext-500.css";
+import "@fontsource/barlow/latin-ext-600.css";
 import "@/app/globals.css";
-
-const montserrat = Montserrat({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
 
 export const siteViewport = {
   width: "device-width",
@@ -24,7 +22,7 @@ export function DocumentShell({
   children: ReactNode;
 }) {
   return (
-    <html lang={locale} className={`${montserrat.variable} ${montserrat.className}`}>
+    <html lang={locale}>
       <body className="bg-bg font-sans text-ink antialiased">{children}</body>
     </html>
   );
